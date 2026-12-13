@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<title>Pool Clock</title>
+<title>Cuemate</title><meta name="apple-mobile-web-app-title" content="Cuemate">
 <meta name="claude:search" content="A phone and tablet clock for pool and billiards games (8-ball, 9-ball, 10-ball) and snooker with scoring. Each player has a time bank made of a per-ball shot clock and a one-off reserve; players tap shots taken and balls potted to hand the turn over. Dark green felt look with coral and cyan player colors. Also known as a pool shot clock or billiards chess clock.">
 <style>
 :root{color-scheme:dark;--bg:#0b1210;--card:#14211c;--line:#26392f;--mut:#86a094;--txt:#eef5f1;--teal:#2fb59b;--vh:1vh}
@@ -224,9 +224,52 @@ body{-webkit-transition:background .3s;transition:background .3s}body.bfr{backgr
 .gc.off{opacity:.3}
 .gcw{display:inline-block;-webkit-transform:scale(1.7);transform:scale(1.7);margin-top:60px}
 .kr .fwb{font-size:12px}
+
+.tcd{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;text-align:left;cursor:pointer}
+.tcd b{display:block;font-size:17px}.tcd span{display:block;font-size:13px;color:var(--mut);margin-top:3px;font-weight:400;line-height:1.35}
+.tabs{display:flex;overflow-x:auto;margin-bottom:8px;-webkit-overflow-scrolling:touch}.tabs button{flex:none;padding:9px 14px;margin-right:6px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:14px;font-weight:700}.tabs button.sel{background:var(--teal);color:#04120d;border-color:var(--teal)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:10px}.tbl th{color:var(--mut);font-weight:600;text-align:right;padding:4px 3px}.tbl td{padding:6px 3px;text-align:right;border-top:1px solid var(--line)}.tbl td:first-child,.tbl th:first-child{text-align:left;width:22px}.tbl td.nm{text-align:left;font-weight:700}.tbl tr.adv td{background:rgba(47,181,155,.12)}
+.rdh{font-size:12px;letter-spacing:.08em;color:var(--mut);text-transform:uppercase;font-weight:700;margin:12px 0 6px;display:flex;justify-content:space-between;align-items:center}
+.mcd{display:flex;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:6px;overflow:hidden;cursor:pointer}
+.mcd .ms{flex:1;padding:8px 12px;min-width:0}.mcd .ms div{display:flex;justify-content:space-between;padding:2px 0;font-size:15px}.mcd .ms div.w{font-weight:800}.mcd .ms div.l{color:var(--mut)}
+.mcd.nx{border-color:var(--teal)}.mcd.tb{opacity:.45;cursor:default}.mcd .go{width:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--teal);font-size:18px}
+.nums{display:grid;grid-template-columns:repeat(6,1fr);grid-gap:6px;margin:10px 0}.nums button{padding:12px 0;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:16px;font-weight:700}.nums button.hi{border-color:var(--teal);color:var(--teal);background:rgba(47,181,155,.16)}
+.mscore{display:flex;align-items:center;font-size:60px;font-weight:800;font-variant-numeric:tabular-nums;margin:4px 0}
+.rc.sel{background:var(--teal);color:#04120d;border-color:var(--teal)}
+
+.scw{display:flex;flex-direction:column;height:100%}
+.scg{display:flex;flex:none}.scg>*{flex:1;min-width:0;margin:0 2px}
+.sch{padding:10px 2px;font-weight:800;font-size:18px;text-align:center;border:0;border-bottom:3px solid var(--pc);background:var(--card);border-radius:10px 10px 0 0;color:var(--pc)}.sch.w{background:rgba(255,215,0,.18)}
+.scbd{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;margin-top:2px}
+.scin{display:flex}
+.scc{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;margin:0 2px;background:rgba(255,255,255,.03)}
+.sce{height:50px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;border-top:1px solid var(--line);color:var(--mut)}.sce b{font-size:17px;color:var(--txt)}.sce i{font-style:normal;font-size:10px;line-height:1}
+.sce.last b{font-size:27px;color:var(--pc)}.sce.last{background:rgba(255,255,255,.06)}
+.scf{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mut);padding:5px 0;line-height:1.3}
+.scr{display:flex;flex:1;min-height:0;margin-top:6px;overflow-y:auto}
+.scl{flex:none;width:52px}.scl .sch{display:block;width:100%;height:56px;margin-bottom:4px;border-bottom:0;border-left:3px solid var(--pc);border-radius:10px 0 0 10px;font-size:16px;padding:0}
+.scl2{flex:none;width:62px}.scl2 .scf{height:56px;margin-bottom:4px;justify-content:center;padding:0}
+.scr .scbd{overflow-y:hidden;margin-top:0}.scr .scin{flex-direction:column;display:inline-flex}
+.scrow{display:flex;justify-content:flex-end;height:56px;margin-bottom:4px;background:rgba(255,255,255,.03)}
+.scrow .sce{height:56px;width:52px;border-top:0;border-left:1px solid var(--line)}.scrow .sce.last b{font-size:24px}
+.sctm{position:absolute;right:14px;bottom:70px;min-width:62px;height:62px;border-radius:31px;background:var(--teal);color:#04120d;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(0,0,0,.5)}.sctm.w{background:#ffd23f}.sctm.d{background:#ff4d4d;color:#fff}
+#ov input{display:block;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px;font-size:16px;color:var(--txt)}
+
+.sca{display:flex;align-items:center;justify-content:center;height:46px;border-radius:12px;border:2px solid var(--pc);background:rgba(255,255,255,.05);color:var(--pc)}.sca b{font-size:22px;margin-left:3px;line-height:1}
+.scg .sca{margin-top:4px}
+.scp{flex:none;width:58px;margin-left:4px}.scp .sca{height:56px;margin-bottom:4px;margin-top:0;width:100%}
+.sctb{flex:none;position:relative;overflow:hidden;height:54px;margin:6px 2px 4px;border-radius:14px;border:2px solid var(--teal);background:var(--card);color:var(--txt);font-size:17px;font-weight:700}
+.sctb i{position:absolute;left:0;top:0;bottom:0;background:rgba(47,181,155,.4)}.sctb .tbl2{position:relative}
+.sctb.run .tbl2{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}.sctb.w{border-color:#ffd23f}.sctb.w i{background:rgba(255,210,63,.4)}.sctb.d{border-color:#ff4d4d}.sctb.d i{background:rgba(255,77,77,.5)}
+.scc{cursor:pointer}
+
+.scbd::-webkit-scrollbar{display:none}.scbd{scrollbar-width:none}
+.scg .scq{flex:1;min-width:0;margin:0 2px}.scq .sce{height:56px;border-top:0;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.scv{flex:none;width:68px;margin-left:4px}.scv .scq{margin-bottom:4px}.scv .sce{height:56px}
+.subt{font-size:13px;color:var(--mut);margin:-4px 0 4px;font-weight:400}
 </style></head><body><div id="app"></div>
 <script>
-const BUILD='0.0.27';
+const BUILD='0.0.32';
 const $=s=>document.querySelector(s);
 const IC={
 t:'<svg class=ic viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="7.5"/><path d="M12 14V10M9.5 2.5h5M12 2.5v4M18.5 7.5l1.5-1.5"/></svg>',
@@ -241,8 +284,8 @@ const setBall=(i,v)=>{if(S.game==8)S.p[i].b=v;else S.b=v};
 const el=()=>S.ph=='run'?(Date.now()-S.t0)/1000:S.el;
 const act=()=>(S.ph=='hand'||(S.ph=='pause'&&S.pp=='hand'))?nxt(S.c):S.c;
 function live(i){const p=S.p[i];let s=p.s,e=p.e;if((S.ph=='run'||((S.ph=='pause'||S.ph=='fpop')&&S.pp=='run')||(S.ph=='spot'&&S.sc2))&&i==S.c){let d=el(),x=Math.min(s,d);s-=x;d-=x;e=Math.max(0,e-d)}return{s,e,t:s+e}}
-const LN={en:{title:'🎱 Pool Clock',shot:'Shot clock',res:'Reserve time',delay:'Switch delay',auto:'Auto-count potted balls',on:'On',off:'Off',note:'Auto-count assumes shots − 1 balls potted if you don’t use the potted button.',start:'Start game',hint:'The clock starts when the breaker taps their own timer.',undo:'↶ Undo',pause:'⏸ Pause',nw:'New',sure:'Sure?',tapstart:'TAP TO START',started:'STARTED WITH',potted:'POTTED THIS TURN',shots:'SHOTS TAKEN',legT:T=>`Balls time: ${T}s for every ball you still need. It refills when you play fast.`,legR:'Reserve: one-off extra time for slow shots. It never refills.',wrong:(n,c)=>`${n} entered ${c} shot${c>1?'s':''} · wrong? Correct it`,timeup:'⏱ Time’s up!',foul:(a,b)=>`${a} fouls: ball in hand for ${b}. Their reserve is gone and the balls time starts full again.`,wins:'wins the rack',undolast:'Undo last entry',newrack:'New rack',paused:'⏸ Paused',pausetxt:'Give time back if something got in the way (balls time first, then reserve).',resume:'Resume',fixh:'Correct shot count',fixq:(n,c)=>`${n} entered ${c}. How many shots were actually played?`,cancel:'Cancel',foulh:'Foul',corr:'Corrected',foulfix:(n,m,o,x)=>`${n} played ${m} shot${m>1?'s':''}, not ${o}. The extra time is removed and it counts as a standard foul: ball in hand for ${x}.`,okfix:(n,m,o)=>`${n} played ${m} shots, not ${o}. The missing time is added back. No foul.`,spause:' · PAUSED',sswitch:n=>` · SWITCHING IN ${n}`,winq:'🏆 Last ball potted?',winp:(n,c)=>`${n} played ${c} shots with ${c} balls left. Did ${n} pot the last ball?`,winyes:'Yes, rack won',winno:'No, missed',snooker:'Snooker',redsl:'Reds on the table',brk:'BREAK',rem:'POINTS REMAINING',foulb:'FOUL',eob:'END OF BREAK',submit:'Submit',fpt:'Foul',fmiss:'Miss can be taken',ffree:'Free ball',frm:'Remove reds',decT:(n,v)=>`Foul: ${v} points for ${n}`,decP:n=>`${n} decides. When the time is up, play continues from there.`,dPlay:'Play from there',dPut:n=>`Put ${n} back in`,dMiss:'Take the miss',dFree:'Take the free ball: tap the color to announce it',putT:'Put the balls back',putP:n=>`All clocks are paused. ${n} plays again from the original position once the balls are back.`,putOk:'Balls are back, play on',sTime:(a,b)=>`${a} ran out of time: ${b} gets 4 points. The reserve is gone and the balls time starts full again.`,frameO:'Frame over',wsF:'wins the frame',tie:'Tied. Re-spot the black.',conc:n=>`${n} concedes the frame`,newF:'New frame',tlen:'Timer length',tick:'Ticking sound',tickn:'A quiet tick every second while the timer runs.',tmgo:'Start timer',tmstop:'Stop',tmagain:'Again',tmup:'TIME’S UP',tmback:'Back',tmhint:'Press start when someone takes too long. A sound announces that the timer is running.',set:'Settings',lng:'Language',up:'Show upcoming modes',upn:'Shows the modes that are not playable yet as dimmed tiles.',soon:'soon',ka:'Sound mode',smS:'Standard',smL:'Low latency',smM:'Media audio',smnstd:'Beeps play like a ringtone: they follow the silent switch and the ringtone volume.',smnlat:'Like Standard, but keeps the audio awake so beeps are not late. Uses a bit more battery.',smnmed:'Beeps play as media audio: they ignore the silent switch and follow the media volume. Also keeps the audio awake, but may pause your music.',buf:'Entry buffer',bufs:'Buffer time',bufn:'When time runs out, the screen turns red and the player gets these extra seconds to enter the shot. No entry in time is a foul.',tmr:'Timers',ahead:n=>`${n} ahead`,behind:n=>`${n} behind`,level:'level',tvP:n=>`${n}’s clock ran out. If the break just wasn’t entered in time, continue. Otherwise it’s a time violation.`,tvC:'Continue play',tvV:'Time violation',decP2:n=>`${n} decides.`,close:'Close',hintN:'Tap the card of the player who breaks.'},
-de:{title:'🎱 Pool-Uhr',shot:'Zeit pro Stoß',res:'Reservezeit',delay:'Wechselpause',auto:'Versenkte Bälle automatisch zählen',on:'An',off:'Aus',note:'Automatisch zählen nimmt „Stöße − 1“ versenkte Bälle an, wenn du den Versenkt-Button nicht benutzt.',start:'Spiel starten',hint:'Die Uhr startet, sobald der Anstoßende auf seine eigene Zeit tippt.',undo:'↶ Zurück',pause:'⏸ Pause',nw:'Neu',sure:'Sicher?',tapstart:'ZUM STARTEN TIPPEN',started:'BÄLLE VOR DEM ZUG',potted:'VERSENKT IN DIESEM ZUG',shots:'GESPIELTE STÖSSE',legT:T=>`Ballzeit: ${T}s für jeden Ball, den du noch brauchst. Sie füllt sich auf, wenn du schnell spielst.`,legR:'Reserve: einmalige Extrazeit für langsame Stöße. Sie füllt sich nie wieder auf.',wrong:(n,c)=>`${n} hat ${c} ${c>1?'Stöße':'Stoß'} eingetragen · falsch? Korrigieren`,timeup:'⏱ Zeit abgelaufen!',foul:(a,b)=>`${a} begeht ein Foul: Ball in Hand für ${b}. Die Reserve ist weg, die Ballzeit beginnt wieder voll.`,wins:'gewinnt das Rack',undolast:'Letzte Eingabe zurück',newrack:'Neues Rack',paused:'⏸ Pausiert',pausetxt:'Zeit zurückgeben, wenn etwas dazwischenkam (zuerst Ballzeit, dann Reserve).',resume:'Weiter',fixh:'Stoßzahl korrigieren',fixq:(n,c)=>`${n} hat ${c} eingetragen. Wie viele Stöße wurden wirklich gespielt?`,cancel:'Abbrechen',foulh:'Foul',corr:'Korrigiert',foulfix:(n,m,o,x)=>`${n} hat ${m} ${m>1?'Stöße':'Stoß'} gespielt, nicht ${o}. Die Zusatzzeit wird entfernt, es zählt als normales Foul: Ball in Hand für ${x}.`,okfix:(n,m,o)=>`${n} hat ${m} Stöße gespielt, nicht ${o}. Die fehlende Zeit wird gutgeschrieben. Kein Foul.`,spause:' · PAUSE',sswitch:n=>` · WECHSEL IN ${n}`,winq:'🏆 Letzten Ball versenkt?',winp:(n,c)=>`${n} hat ${c} Stöße bei ${c} verbleibenden Bällen gespielt. Wurde der letzte Ball versenkt?`,winyes:'Ja, Rack gewonnen',winno:'Nein, verfehlt',snooker:'Snooker',redsl:'Rote auf dem Tisch',brk:'BREAK',rem:'PUNKTE ÜBRIG',foulb:'FOUL',eob:'BREAK BEENDEN',submit:'Bestätigen',fpt:'Foul',fmiss:'Miss möglich',ffree:'Free Ball',frm:'Rote entfernen',decT:(n,v)=>`Foul: ${v} Punkte für ${n}`,decP:n=>`${n} entscheidet. Läuft die Zeit ab, wird von hier weitergespielt.`,dPlay:'Von hier weiterspielen',dPut:n=>`${n} nochmal ans Spiel`,dMiss:'Miss nehmen',dFree:'Free Ball nehmen: Farbe antippen und ansagen',putT:'Bälle zurücklegen',putP:n=>`Alle Uhren sind angehalten. ${n} spielt von der alten Position erneut, sobald die Bälle zurück sind.`,putOk:'Bälle liegen, weiter',sTime:(a,b)=>`${a} hat keine Zeit mehr: ${b} bekommt 4 Punkte. Die Reserve ist weg, die Ballzeit beginnt wieder voll.`,frameO:'Frame beendet',wsF:'gewinnt das Frame',tie:'Unentschieden. Schwarze neu aufsetzen.',conc:n=>`${n} gibt das Frame auf`,newF:'Neues Frame',tlen:'Timerdauer',tick:'Tickgeräusch',tickn:'Ein leises Ticken jede Sekunde, solange der Timer läuft.',tmgo:'Timer starten',tmstop:'Stopp',tmagain:'Nochmal',tmup:'ZEIT ABGELAUFEN',tmback:'Zurück',tmhint:'Starte den Timer, wenn jemand zu lange braucht. Ein Ton zeigt an, dass der Timer läuft.',set:'Einstellungen',lng:'Sprache',up:'Kommende Modi zeigen',upn:'Zeigt die Modi, die noch nicht spielbar sind, als abgedunkelte Kacheln.',soon:'bald',ka:'Tonmodus',smS:'Standard',smL:'Geringe Latenz',smM:'Medienton',smnstd:'Pieptöne klingen wie ein Klingelton: sie folgen dem Stummschalter und der Klingeltonlautstärke.',smnlat:'Wie Standard, hält aber den Ton aktiv, damit Pieptöne nicht verspätet kommen. Braucht etwas mehr Akku.',smnmed:'Pieptöne laufen als Medienton: sie ignorieren den Stummschalter und folgen der Medienlautstärke. Hält den Ton ebenfalls aktiv, kann aber deine Musik pausieren.',buf:'Eingabe-Puffer',bufs:'Pufferzeit',bufn:'Läuft die Zeit ab, wird der Bildschirm rot und der Spieler hat diese Sekunden extra, um den Stoß einzugeben. Keine Eingabe rechtzeitig ist ein Foul.',tmr:'Uhren',ahead:n=>`${n} vorn`,behind:n=>`${n} hinten`,level:'gleichauf',tvP:n=>`Die Uhr von ${n} ist abgelaufen. Wurde der Break nur nicht rechtzeitig eingegeben, weiterspielen. Sonst ist es eine Zeitüberschreitung.`,tvC:'Weiterspielen',tvV:'Zeitüberschreitung',decP2:n=>`${n} entscheidet.`,close:'Schließen',hintN:'Tippe auf die Karte des Spielers, der anstößt.'}};
+const LN={en:{title:'Cuemate',sub:'Scoring, shot clocks and tournament tracking',shot:'Shot clock',res:'Reserve time',delay:'Switch delay',auto:'Auto-count potted balls',on:'On',off:'Off',note:'Auto-count assumes shots − 1 balls potted if you don’t use the potted button.',start:'Start game',hint:'The clock starts when the breaker taps their own timer.',undo:'↶ Undo',pause:'⏸ Pause',nw:'New',sure:'Sure?',tapstart:'TAP TO START',started:'STARTED WITH',potted:'POTTED THIS TURN',shots:'SHOTS TAKEN',legT:T=>`Balls time: ${T}s for every ball you still need. It refills when you play fast.`,legR:'Reserve: one-off extra time for slow shots. It never refills.',wrong:(n,c)=>`${n} entered ${c} shot${c>1?'s':''} · wrong? Correct it`,timeup:'⏱ Time’s up!',foul:(a,b)=>`${a} fouls: ball in hand for ${b}. Their reserve is gone and the balls time starts full again.`,wins:'wins the rack',undolast:'Undo last entry',newrack:'New rack',paused:'⏸ Paused',pausetxt:'Give time back if something got in the way (balls time first, then reserve).',resume:'Resume',fixh:'Correct shot count',fixq:(n,c)=>`${n} entered ${c}. How many shots were actually played?`,cancel:'Cancel',foulh:'Foul',corr:'Corrected',foulfix:(n,m,o,x)=>`${n} played ${m} shot${m>1?'s':''}, not ${o}. The extra time is removed and it counts as a standard foul: ball in hand for ${x}.`,okfix:(n,m,o)=>`${n} played ${m} shots, not ${o}. The missing time is added back. No foul.`,spause:' · PAUSED',sswitch:n=>` · SWITCHING IN ${n}`,winq:'🏆 Last ball potted?',winp:(n,c)=>`${n} played ${c} shots with ${c} balls left. Did ${n} pot the last ball?`,winyes:'Yes, rack won',winno:'No, missed',snooker:'Snooker',redsl:'Reds on the table',brk:'BREAK',rem:'POINTS REMAINING',foulb:'FOUL',eob:'END OF BREAK',submit:'Submit',fpt:'Foul',fmiss:'Miss can be taken',ffree:'Free ball',frm:'Remove reds',decT:(n,v)=>`Foul: ${v} points for ${n}`,decP:n=>`${n} decides. When the time is up, play continues from there.`,dPlay:'Play from there',dPut:n=>`Put ${n} back in`,dMiss:'Take the miss',dFree:'Take the free ball: tap the color to announce it',putT:'Put the balls back',putP:n=>`All clocks are paused. ${n} plays again from the original position once the balls are back.`,putOk:'Balls are back, play on',sTime:(a,b)=>`${a} ran out of time: ${b} gets 4 points. The reserve is gone and the balls time starts full again.`,frameO:'Frame over',wsF:'wins the frame',tie:'Tied. Re-spot the black.',conc:n=>`${n} concedes the frame`,newF:'New frame',tlen:'Timer length',tick:'Ticking sound',tickn:'A quiet tick every second while the timer runs.',tmgo:'Start timer',tmstop:'Stop',tmagain:'Again',tmup:'TIME’S UP',tmback:'Back',tmhint:'Press start when someone takes too long. A sound announces that the timer is running.',set:'Settings',lng:'Language',up:'Show upcoming modes',upn:'Shows the modes that are not playable yet as dimmed tiles.',soon:'soon',ka:'Sound mode',smS:'Standard',smL:'Low latency',smM:'Media audio',smnstd:'Beeps play like a ringtone: they follow the silent switch and the ringtone volume.',smnlat:'Like Standard, but keeps the audio awake so beeps are not late. Uses a bit more battery.',smnmed:'Beeps play as media audio: they ignore the silent switch and follow the media volume. Also keeps the audio awake, but may pause your music.',buf:'Entry buffer',bufs:'Buffer time',bufn:'When time runs out, the screen turns red and the player gets these extra seconds to enter the shot. No entry in time is a foul.',tmr:'Timers',ahead:n=>`${n} ahead`,behind:n=>`${n} behind`,level:'level',tvP:n=>`${n}’s clock ran out. If the break just wasn’t entered in time, continue. Otherwise it’s a time violation.`,tvC:'Continue play',tvV:'Time violation',decP2:n=>`${n} decides.`,close:'Close',hintN:'Tap the card of the player who breaks.'},
+de:{title:'Cuemate',sub:'Scoring, Shotclocks und Turnier-Tracking',shot:'Zeit pro Stoß',res:'Reservezeit',delay:'Wechselpause',auto:'Versenkte Bälle automatisch zählen',on:'An',off:'Aus',note:'Automatisch zählen nimmt „Stöße − 1“ versenkte Bälle an, wenn du den Versenkt-Button nicht benutzt.',start:'Spiel starten',hint:'Die Uhr startet, sobald der Anstoßende auf seine eigene Zeit tippt.',undo:'↶ Zurück',pause:'⏸ Pause',nw:'Neu',sure:'Sicher?',tapstart:'ZUM STARTEN TIPPEN',started:'BÄLLE VOR DEM ZUG',potted:'VERSENKT IN DIESEM ZUG',shots:'GESPIELTE STÖSSE',legT:T=>`Ballzeit: ${T}s für jeden Ball, den du noch brauchst. Sie füllt sich auf, wenn du schnell spielst.`,legR:'Reserve: einmalige Extrazeit für langsame Stöße. Sie füllt sich nie wieder auf.',wrong:(n,c)=>`${n} hat ${c} ${c>1?'Stöße':'Stoß'} eingetragen · falsch? Korrigieren`,timeup:'⏱ Zeit abgelaufen!',foul:(a,b)=>`${a} begeht ein Foul: Ball in Hand für ${b}. Die Reserve ist weg, die Ballzeit beginnt wieder voll.`,wins:'gewinnt das Rack',undolast:'Letzte Eingabe zurück',newrack:'Neues Rack',paused:'⏸ Pausiert',pausetxt:'Zeit zurückgeben, wenn etwas dazwischenkam (zuerst Ballzeit, dann Reserve).',resume:'Weiter',fixh:'Stoßzahl korrigieren',fixq:(n,c)=>`${n} hat ${c} eingetragen. Wie viele Stöße wurden wirklich gespielt?`,cancel:'Abbrechen',foulh:'Foul',corr:'Korrigiert',foulfix:(n,m,o,x)=>`${n} hat ${m} ${m>1?'Stöße':'Stoß'} gespielt, nicht ${o}. Die Zusatzzeit wird entfernt, es zählt als normales Foul: Ball in Hand für ${x}.`,okfix:(n,m,o)=>`${n} hat ${m} Stöße gespielt, nicht ${o}. Die fehlende Zeit wird gutgeschrieben. Kein Foul.`,spause:' · PAUSE',sswitch:n=>` · WECHSEL IN ${n}`,winq:'🏆 Letzten Ball versenkt?',winp:(n,c)=>`${n} hat ${c} Stöße bei ${c} verbleibenden Bällen gespielt. Wurde der letzte Ball versenkt?`,winyes:'Ja, Rack gewonnen',winno:'Nein, verfehlt',snooker:'Snooker',redsl:'Rote auf dem Tisch',brk:'BREAK',rem:'PUNKTE ÜBRIG',foulb:'FOUL',eob:'BREAK BEENDEN',submit:'Bestätigen',fpt:'Foul',fmiss:'Miss möglich',ffree:'Free Ball',frm:'Rote entfernen',decT:(n,v)=>`Foul: ${v} Punkte für ${n}`,decP:n=>`${n} entscheidet. Läuft die Zeit ab, wird von hier weitergespielt.`,dPlay:'Von hier weiterspielen',dPut:n=>`${n} nochmal ans Spiel`,dMiss:'Miss nehmen',dFree:'Free Ball nehmen: Farbe antippen und ansagen',putT:'Bälle zurücklegen',putP:n=>`Alle Uhren sind angehalten. ${n} spielt von der alten Position erneut, sobald die Bälle zurück sind.`,putOk:'Bälle liegen, weiter',sTime:(a,b)=>`${a} hat keine Zeit mehr: ${b} bekommt 4 Punkte. Die Reserve ist weg, die Ballzeit beginnt wieder voll.`,frameO:'Frame beendet',wsF:'gewinnt das Frame',tie:'Unentschieden. Schwarze neu aufsetzen.',conc:n=>`${n} gibt das Frame auf`,newF:'Neues Frame',tlen:'Timerdauer',tick:'Tickgeräusch',tickn:'Ein leises Ticken jede Sekunde, solange der Timer läuft.',tmgo:'Timer starten',tmstop:'Stopp',tmagain:'Nochmal',tmup:'ZEIT ABGELAUFEN',tmback:'Zurück',tmhint:'Starte den Timer, wenn jemand zu lange braucht. Ein Ton zeigt an, dass der Timer läuft.',set:'Einstellungen',lng:'Sprache',up:'Kommende Modi zeigen',upn:'Zeigt die Modi, die noch nicht spielbar sind, als abgedunkelte Kacheln.',soon:'bald',ka:'Tonmodus',smS:'Standard',smL:'Geringe Latenz',smM:'Medienton',smnstd:'Pieptöne klingen wie ein Klingelton: sie folgen dem Stummschalter und der Klingeltonlautstärke.',smnlat:'Wie Standard, hält aber den Ton aktiv, damit Pieptöne nicht verspätet kommen. Braucht etwas mehr Akku.',smnmed:'Pieptöne laufen als Medienton: sie ignorieren den Stummschalter und folgen der Medienlautstärke. Hält den Ton ebenfalls aktiv, kann aber deine Musik pausieren.',buf:'Eingabe-Puffer',bufs:'Pufferzeit',bufn:'Läuft die Zeit ab, wird der Bildschirm rot und der Spieler hat diese Sekunden extra, um den Stoß einzugeben. Keine Eingabe rechtzeitig ist ein Foul.',tmr:'Uhren',ahead:n=>`${n} vorn`,behind:n=>`${n} hinten`,level:'gleichauf',tvP:n=>`Die Uhr von ${n} ist abgelaufen. Wurde der Break nur nicht rechtzeitig eingegeben, weiterspielen. Sonst ist es eine Zeitüberschreitung.`,tvC:'Weiterspielen',tvV:'Zeitüberschreitung',decP2:n=>`${n} entscheidet.`,close:'Schließen',hintN:'Tippe auf die Karte des Spielers, der anstößt.'}};
 const t=(k,...a)=>{const v=LN[lang][k];return typeof v=='function'?v(...a):v};
 const DN={en:['Player 1','Player 2'],de:['Spieler 1','Spieler 2']};
 function save(){try{localStorage.setItem('poolclock',JSON.stringify({lang,cfg,game,names,xc,xn,v25:1,v26:1,v27:1}))}catch(e){}}
@@ -273,8 +316,7 @@ const ICN={
 '141':sv('<path d="M12 3L22 20H2z"/><text x="12" y="17.6" text-anchor="middle" font-size="7" font-weight="800" fill="currentColor" stroke="none">14</text>'),
 '141p':sv('<path d="M11 5L20 20H2z"/><text x="11" y="17.6" text-anchor="middle" font-size="6.5" font-weight="800" fill="currentColor" stroke="none">14</text><path d="M19 2v5M16.5 4.5h5"/>'),
 'op':sv('<circle cx="17.5" cy="17.5" r="4" fill="currentColor" stroke="none"/><circle cx="7" cy="7" r="3.2"/><path d="M9.8 9.8l4 4"/>'),
-'rot':sv('<path d="M20 12a8 8 0 1 1-2.4-5.7M20 3.5v4.5h-4.5"/><text x="12" y="14.6" text-anchor="middle" font-size="7" font-weight="800" fill="currentColor" stroke="none">61</text>'),
-'ct':sv(tri3(0)),
+'rot':sv('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 4v16M13 13h4M13 16.5h2"/>'),
 'kl':sv('<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>'),
 'tm':sv('<circle cx="12" cy="12" r="9.2"/><circle cx="8.8" cy="10" r="1.3" fill="currentColor" stroke="none"/><path d="M13.4 10h3.4"/><path d="M7.8 14.3c1.2 2.3 3 3.3 4.7 3.3s3.5-1 4.7-3.3"/>'),
 'sc':sv('<circle cx="12" cy="13" r="7.5"/><path d="M12 13l3-3M9.5 2.5h5M12 2.5v3M3.5 17h3M20.5 17h-3"/>'),
@@ -284,15 +326,15 @@ const ICN={
 const PRGB=['255,111,145','77,208,225','255,179,71','167,139,250','94,234,212','244,114,182'];
 const MODES=[['8',1,'#2fb59b','47,181,155'],['9',1,'#2fb59b','47,181,155'],['10',1,'#2fb59b','47,181,155'],['sn',1,'#ff6f91','255,111,145'],
 ['snp',1,'#ff6f91','255,111,145'],['141',1,'#2fb59b','47,181,155'],['141p',1,'#2fb59b','47,181,155'],['op',1,'#2fb59b','47,181,155'],
-['rot',0,'#ffb347','255,179,71'],['ct',0,'#ffb347','255,179,71'],['kl',1,'#ffb347','255,179,71'],
-['tm',1,'#4dd0e1','77,208,225'],['sc',1,'#4dd0e1','77,208,225'],['ref',1,'#4dd0e1','77,208,225'],['cm',0,'#a78bfa','167,139,250'],['tn',0,'#a78bfa','167,139,250']];
-const MN={en:{'8':'8-Ball','9':'9-Ball','10':'10-Ball','sn':'Snooker','snp':'Snooker party','141':'14.1','141p':'14.1 party','op':'One pocket','rot':'Rotation (61)','ct':'Cut throat','kl':'Killer','tm':'Just a countdown','sc':'Simple shot clock','ref':'Ref mode','cm':'Combi match','tn':'Tournament'},
-de:{'8':'8-Ball','9':'9-Ball','10':'10-Ball','sn':'Snooker','snp':'Snooker Party','141':'14.1 endlos','141p':'14.1 Party','op':'One Pocket','rot':'Rotation (61)','ct':'Cut Throat','kl':'Killer','tm':'Einfach ein Countdown','sc':'Einfache Shotclock','ref':'Schiri-Modus','cm':'Kombi-Match','tn':'Turnier'}};
+['rot',1,'#ffb347','255,179,71'],['kl',1,'#ffb347','255,179,71'],
+['tm',1,'#4dd0e1','77,208,225'],['sc',1,'#4dd0e1','77,208,225'],['ref',1,'#4dd0e1','77,208,225'],['cm',1,'#a78bfa','167,139,250'],['tn',1,'#a78bfa','167,139,250']];
+const MN={en:{'8':'8-Ball','9':'9-Ball','10':'10-Ball','sn':'Snooker','snp':'Snooker party','141':'14.1','141p':'14.1 party','op':'One pocket','rot':'Scorer','ct':'Cut throat','kl':'Killer','tm':'Just a countdown','sc':'Simple shot clock','ref':'Ref mode','cm':'Combi match','tn':'Tournament'},
+de:{'8':'8-Ball','9':'9-Ball','10':'10-Ball','sn':'Snooker','snp':'Snooker Party','141':'14.1 endlos','141p':'14.1 Party','op':'One Pocket','rot':'Scorer','ct':'Cut Throat','kl':'Killer','tm':'Einfach ein Countdown','sc':'Einfache Shotclock','ref':'Schiri-Modus','cm':'Kombi-Match','tn':'Turnier'}};
 const gname=()=>MN[lang][String(game)]||'';
 let view='home',prev='home',use={};try{use=JSON.parse(localStorage.getItem('poolclock_use')||'{}')||{}}catch(e){}
-function home(){view='home';S=null;hist=[];lastOn=null;ka('std');document.body.classList.remove('bfr');save();
+function home0(){view='home';S=null;hist=[];lastOn=null;ka('std');document.body.classList.remove('bfr');save();
 const tile=m=>`<div class="tile${m[1]?'':' soon'}" ${m[1]?`data-a=tl data-v=${m[0]}`:''} style="--tc:${m[2]};--tt:rgba(${m[3]},.18)"><span class=tic>${ICN[m[0]]}</span><span class=tn${MN[lang][m[0]].length>16?' style="font-size:10.5px"':''}>${MN[lang][m[0]]}</span>${m[1]?'':`<i class=sb>${t('soon')}</i>`}</div>`;const tl=SECS.map((ids,k)=>{const ms=ids.map(id=>MODES.find(m=>m[0]==id)).filter(m=>m&&(m[1]||cfg.UP));return ms.length?`<div class=sec>${SECN[lang][k]}</div><div class=grid>${ms.map(tile).join('')}</div>`:''}).join('');
-$('#app').innerHTML=`<div class=col><div class=setup><div class=hd><h1>${t('title')} <small class=bn>v${BUILD}</small></h1><button class=ib data-a=st>${GEAR}</button></div>${tl}</div></div>`;fit()}
+$('#app').innerHTML=`<div class=col><div class=setup><div class=hd><h1>${t('title')} <small class=bn>v${BUILD}</small></h1><button class=ib data-a=st>${GEAR}</button></div><div class=subt>${t('sub')}</div>${tl}</div></div>`;fit()}
 function settings(){view='set';save();const sn=0;
 $('#app').innerHTML=`<div class=col><div class=setup><div class=hd><div class=bkr><button class=ib data-a=bk>${CHV}</button><h1>${t('set')}</h1></div></div>
 <div class=row><span>${t('lng')}</span><div class=lang><button data-a=lg data-v=0 class="${lang=='en'?'sel':''}">EN</button><button data-a=lg data-v=1 class="${lang=='de'?'sel':''}">DE</button></div></div>
@@ -310,7 +352,7 @@ v.textContent=s>=60?mm(s):s;v.classList.toggle('w',s<=10&&s>5);v.classList.toggl
 const b=$('#tmb');if(b){b.style.width=rem/S.len*100+'%';b.style.background=s<=5?'#ff4d4d':s<=10?'#ffd23f':''}
 tmSched();if(s!=S.ls){const first=S.ls<0;S.ls=s;if(!first&&s>0){if(s<=5)beep(880,.12);else if(s==10)beep(660,.12);}}
 if(rem<=0){S.ph='done';v.textContent=0;v.classList.add('d');document.body.classList.add('bfr');alarm();$('#tmd').textContent=t('tmup');$('#tmbt').innerHTML=`<button class=big data-a=tmrun>${t('tmagain')}</button><button class=big style="${GR}" data-a=tmst>${t('tmback')}</button>`}}
-function setup0(){if(game=='tm'){tmSetup();return}if(['snp','ref','kl','sc','141','141p','op'].includes(game)){xSetup();return}view='setup';S=null;ka('std');document.body.classList.remove('bfr');hist=[];lastOn=null;save();$('#app').innerHTML=`<div class=col><div class=setup><div class=hd><div class=bkr><button class=ib data-a=hm>${CHV}</button><h1>${gname()}</h1></div><button class=ib data-a=st>${GEAR}</button></div>
+function setup0(){if(game=='rot'){scRender();return}if(game=='tn'||game=='cm'){tnRender();return}if(game=='tm'){tmSetup();return}if(['snp','ref','kl','sc','141','141p','op'].includes(game)){xSetup();return}view='setup';S=null;ka('std');document.body.classList.remove('bfr');hist=[];lastOn=null;save();$('#app').innerHTML=`<div class=col><div class=setup><div class=hd><div class=bkr><button class=ib data-a=hm>${CHV}</button><h1>${gname()}</h1></div><button class=ib data-a=st>${GEAR}</button></div>
 <input id=n0 value="${esc(names[0])}"><input id=n1 value="${esc(names[1])}"><div id=rcrow>${rcInner(names.slice(0,2))}</div>
 <button class=big data-a=go>${t('start')}</button><p>${game=='sn'&&cfg.NT?t('hintN'):t('hint')}</p><div class=edg>${xt('setH')}</div>${game=='sn'?raceRow():''}${cfgRows()}${game=='sn'&&cfg.NT?'':legend(cfg.T)}<button class=big style="${GR}" data-a=rst>${xt('rstD')}</button></div></div>`;fit()}
 function start(){readNames();rnAdd(names);use[game]=(use[game]||0)+1;try{localStorage.setItem('poolclock_use',JSON.stringify(use))}catch(e){}save();try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}try{navigator.wakeLock&&navigator.wakeLock.request('screen')}catch(e){}
@@ -677,9 +719,9 @@ cs0:'Uhr + Punkte',cs1:'Nur Punkte',
 edT:'Spiel bearbeiten',edH:'Änderungen gelten sofort. „Zurück“ macht die ganze Bearbeitung rückgängig.',edD:'Fertig',edBank:'Zeitbank',edRes:'Reserve',edPts:'Punkte',edBalls:'Bälle übrig',edTbl:'Bälle auf dem Tisch',edSp:'Zu spotten',edReds:'Rote auf dem Tisch',edBrk:'Aktuelles Break',edFoul:'Fouls in Folge',edPot:'Versenkt in diesem Zug',edEx:'Verlängerungen',edAvg:'Durchschnitt',edClk:'Shotclock jetzt',edRk:'Racks',edPt:'Spielzeit',edFt:'Frame-Zeit',edLv:'Leben',edCd:'Karten',edShared:'Tisch',
 og:'Spiel bis (Bälle)',opPt:'POT',opNe:'NEUTRAL',opOp:'GEGNER-TASCHE',opTb:'BÄLLE AUF DEM TISCH',opSp:'ZU SPOTTEN',opSt:n=>`${n} ${n>1?'Bälle':'Ball'} spotten`,opSc:n=>`Der Tisch ist leer. Bälle zurücklegen, ${n} spielt weiter.`,opSn:'Bälle zurück auf den Tisch legen, dann geht es weiter.',opOk:'Gespottet',
 rOp:'Ein Ball in der eigenen Tasche zählt. Bälle, die woanders fallen (Seiten- oder Kopftasche, vom Tisch), werden am Ende des Zugs gespottet. Ein Ball in der Tasche des Gegners zählt für den Gegner. Ein Foul kostet 1: einer deiner Bälle wird gespottet, oder du schuldest einen Ball (negativer Stand). Ein Ball, den du versenkst, während du einen schuldest, begleicht nur die Schuld und wird gespottet. Ist der Tisch leer, bevor jemand gewinnt, werden die Bälle sofort gespottet und der Schütze spielt weiter.'});
-const SECN={en:['Scoring','Shot clocks','Tracking','Experimental'],de:['Scoring','Shotclocks','Tracking','Experimentell']};
-const SECS=[['sn','snp','141','141p','op','kl','ct','rot'],['tm','sc','ref'],['cm','tn'],['8','9','10']];
-const clkSeg=()=>`<div class=row><span>${t('tmr')}</span><div class=seg style="flex:none;width:236px"><button data-a=ntv data-v=0 class="${cfg.NT?'':'sel'}" style="padding:11px 2px;font-size:13px">${xt('cs0')}</button><button data-a=ntv data-v=1 class="${cfg.NT?'sel':''}" style="padding:11px 2px;font-size:13px">${xt('cs1')}</button></div></div>`;
+const SECN={en:['Shot clocks','Scoring','Tracking','Experimental'],de:['Shotclocks','Scoring','Tracking','Experimentell']};
+const SECS=[['sc','ref','tm'],['141','141p','op','rot','kl','sn','snp'],['tn','cm'],['8','9','10']];
+const clkSeg=()=>`<div class=row><span>${t('tmr')}</span><button class=tg data-a=ntv data-v=${cfg.NT?0:1}>${cfg.NT?t('off'):t('on')}</button></div>`;
 const PEN=sv('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>');
 const EDB=`<button class=edb data-a=ed>${PEN}</button>`;
 /* clock-like tick */
@@ -757,7 +799,7 @@ const xN=()=>game=='snp'?xc.sp:game=='141p'?xc.pp:(game=='ref'||game=='sc'||game
 /* recent players */
 let lastIn=null;
 function rnList(){try{return JSON.parse(localStorage.getItem('poolclock_rn')||'[]').filter(x=>typeof x=='string')}catch(e){return[]}}
-function rnAdd(a){const L=rnList();a.slice().reverse().forEach(n=>{n=(n||'').trim();if(!n||/^(Player|Spieler) \d$/.test(n))return;const k=L.findIndex(x=>x.toLowerCase()==n.toLowerCase());if(k>=0)L.splice(k,1);L.unshift(n)});try{localStorage.setItem('poolclock_rn',JSON.stringify(L.slice(0,12)))}catch(e){}}
+function rnAdd(a){if(tctx)return;const L=rnList();a.slice().reverse().forEach(n=>{n=(n||'').trim();if(!n||/^(Player|Spieler) \d$/.test(n))return;const k=L.findIndex(x=>x.toLowerCase()==n.toLowerCase());if(k>=0)L.splice(k,1);L.unshift(n)});try{localStorage.setItem('poolclock_rn',JSON.stringify(L.slice(0,12)))}catch(e){}}
 const curIns=()=>Array.from(document.querySelectorAll('.setup input[id^="n"],.setup input[id^="x"]'));
 function rcInner(used){const L=rnList(),u=used.map(x=>String(x).trim().toLowerCase()),b=L.map((n,i)=>u.includes(n.toLowerCase())?'':`<button class=rc data-a=rcn data-i=${i}>${esc(n)}</button>`).join('');
 return b?`<div class=rch>${xt('rcH')}</div><div class=rcn>${b}</div><button class=lnk data-a=rcc>${xt('rcC')}</button>`:''}
@@ -801,7 +843,7 @@ if(S&&S.fw&&S.ph=='over'&&!S.fwd){S.fwd=1;if(S.w>=0)S.fw[S.w]++}
 build0();
 if(S&&S.fw){const st=$('#st');if(st&&S.rc>0)st.setAttribute('data-r',S.rc);
 if(S.ph=='over'){const o=$('#ov'),p=o&&o.querySelector('p');if(p&&(S.rc>0||S.fw.some(x=>x>0))){const won=S.rc>0&&S.w>=0&&S.fw[S.w]>=S.rc;p.innerHTML=(won?xt('wonM')+'<br>':'')+p.innerHTML+'<br>'+fwLine();if(won){const bt=o.querySelector('[data-a=nr]');if(bt){bt.dataset.a='nm';bt.textContent=xt('newM')}}}}}
-if(S&&S.ed)edShow()}
+if(S&&S.ed)edShow();if(tctx&&S&&S.fw&&S.ph=='over'&&S.w>=0&&(S.np||2)==2){const o=$('#ov>div');if(o&&!o.querySelector('[data-a=tfd]'))o.insertAdjacentHTML('afterbegin',`<button class=big data-a=tfd style="margin-bottom:14px">${tx('rec')}</button>`)}}
 /* sounds */
 function alarm(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!='running')ac.resume();const t0=ac.currentTime;
 for(let i=0;i<8;i++){const o=ac.createOscillator(),g=ac.createGain(),st=t0+i*.2;o.type='square';o.frequency.value=i%2?1250:1700;g.gain.setValueAtTime(0,st);g.gain.linearRampToValueAtTime(.4,st+.01);g.gain.setValueAtTime(.4,st+.13);g.gain.linearRampToValueAtTime(0,st+.16);o.connect(g);g.connect(ac.destination);o.start(st);o.stop(st+.18)}}catch(e){}}
@@ -859,9 +901,372 @@ if(S.ph=='pick'){const m=S.pkm;ov=`<div id=ov><div class=wd><div class=fp><h2>${
 if(S.ph=='tout')ov=`<div id=ov><div><h2>${xt('ktoT')}</h2><p>${S.tsh?xt('ktoS',nm):xt('ktoP',nm)}</p><button class=big data-a=klT>${xt('kok')}</button></div></div>`;
 if(S.ph=='over')ov=`<div id=ov><div><h2>🏆 ${esc(names[S.w])}</h2><p>${xt('kwin')}</p><button class=big data-a=u>${t('undolast')}</button><button class=big style="${GR}" data-a=nr>${t('newF')}</button></div></div>`;
 $('#app').innerHTML=`<div class=col><div class=top><button data-a=u>${t('undo')}</button><span id=st>${gname().toUpperCase()}${S.dir<0?' ↺':''}</span><span class=r>${EDB}${x.kN?'':`<button data-a=xps>${t('pause')}</button>`}<button data-a=nw id=nw>${t('nw')}</button></span></div>${pn}${klRoster(bg=='ready')}</div>${ov}`}
+/* ===== v0.0.28: tournaments + combi match ===== */
+const T6={en:{
+tn:'Tournament',cm:'Combi match',res:'Resume',newT:'New tournament',dis:'Discard',runT:'Running tournament',choose:'Choose a format',
+m_ko:'Knockout',m_ko1:'Single elimination. Lose once and you are out.',
+m_de:'Double elimination',m_de1:'You are out after your second loss. Final as a single match or with a reset match.',
+m_sw:'Swiss system',m_sw1:'A fixed number of rounds and nobody is eliminated. Each round you face someone with a similar score, never the same opponent twice.',
+m_rr:'Round robin',m_rr1:'Everybody plays everybody. Optionally in groups, optionally twice.',
+m_gk:'Groups + K.O.',m_gk1:'Round robin groups, then the best advance to a knockout. Optionally the best third-placed also go through, like in football tournaments.',
+m_mp:'Multiphase',m_mp1:'Build your own: any number of phases, each with its own format. Decide who advances where, even skipping a phase.',
+players:'Players',pcount:'Number of players',shuf:'Shuffle order',seedn:'The order is the seeding: seed 1 on top. Top seeds get the byes when the field is not a power of 2.',
+tname:'Tournament name',phase:'Phase',addph:'+ Phase',delph:'Remove this phase',ptype:'Format',
+t_ko:'K.O.',t_de:'Double',t_sw:'Swiss',t_rr:'Round robin',
+groups:'Groups',legs:'Legs',leg1:'Once',leg2:'Twice',rounds:'Rounds',carry:'Start with points from earlier phases',third:'Third place match',
+fin:'Final',finS:'Single match',finD:'With reset match',race:'Frames to win a match',raceF:'Frames to win the final',same:'same',
+dbl:'Doubles: rotating partners',dbln:'Matches are 2 v 2 with new partners each round. The ranking stays individual: everyone gets the points of their team.',
+adv:'Who advances',rk:'Ranks',to:'to',goto:'Phase',addR:'+ Ranks',addB:'+ Best of rank',best:'Best',ofrank:'of rank',noRule:'Nobody advances from this phase.',
+enter:n=>`${n} players enter`,w_few:'This phase gets fewer than 2 players.',w_over:'Two rules overlap: a player can only go to one phase.',w_n3:'Needs at least 3 players.',
+settings:'Rules',pw:'Points per win',st:'Tiebreak stat',st0:'None',st_bl:'Balls left',st_pts:'Points',stn:'Used after points, head to head and frame difference. Balls left: the winner earns the opponent’s balls left. Points: scored minus conceded.',
+disc:'Disciplines',dk_fixed:'One for all',dk_phase:'Per phase',dk_round:'Per round',dk_rotate:'Rotating',dk_free:'Free choice',dk_win:'Winner chooses',dk_lose:'Loser chooses',
+dkn_fixed:'Every frame is played in the same discipline.',dkn_phase:'Each phase has its own discipline (set in the phase tabs).',dkn_round:'Set the discipline for each round while the tournament runs.',dkn_rotate:'Frames cycle through the list below, for example 8, 9, 10, 8, 9, 10.',dkn_free:'Pick the discipline before every frame.',dkn_win:'The winner of the previous frame picks the next discipline.',dkn_lose:'The loser of the previous frame picks the next discipline.',
+dlist:'List (tap to add)',dclr:'Clear',start:'Start tournament',startm:'Start match',
+v_pl:'Need at least 3 players.',back:'Back',
+run:'Tournament',pend:'Waits for earlier phases',running:'Running',done:'Done',fph:'Finish phase and advance',fphn:'All matches are decided.',nextR:'Next round',
+champ:'Champion',final:'Final ranking',rnd:'Round',wb:'Winners',lb:'Losers',gf:'Grand final',gf2:'Grand final reset',fin2:'Final',sf:'Semi-finals',qf:'Quarter-finals',rof:n=>`Round of ${n}`,third2:'3rd place',
+bye:'bye',tbd:'to be decided',win:'Winner of',los:'Loser of',grp:'Group',tP:'P',tW:'W',tL:'L',tFD:'FD',tPts:'Pts',
+match:'Match',first:n=>`First to ${n} frames`,frameN:n=>`Frame ${n}`,discL:'Discipline',pickD:'Choose the discipline',chosenBy:n=>`${n} chooses`,
+fA:'Frame to',undoF:'Undo frame',manual:'Adjust score',save:'Save result',edit:'Edit result',locked:'Locked: later matches depend on this result.',
+launch:'Use timer / scoring',launchN:'Opens the mode with these players. A scored game then offers to record the frame.',
+rec:'Record frame for the winner',frames:'Frames',winsM:n=>`${n} wins`,newM:'New match',discard:'Discard',
+sxBl:n=>`Balls left for the loser`,sxP:'Points scored',nodisc:'—',cmT:'Combi match',cmN:'One match over several frames with changing disciplines, timers and scoring.',pickRd:'Discipline for this round',
+byeN:'Swiss bye: counts as a win',dN:'Fixed for this phase',clear:'Clear',ok:'OK'},
+de:{tn:'Turnier',cm:'Kombi-Match',res:'Fortsetzen',newT:'Neues Turnier',dis:'Verwerfen',runT:'Laufendes Turnier',choose:'Format wählen',
+m_ko:'K.O.-System',m_ko1:'Einfach-K.O. Eine Niederlage und du bist raus.',m_de:'Doppel-K.O.',m_de1:'Nach der zweiten Niederlage ist Schluss. Finale als Einzelspiel oder mit Reset.',m_sw:'Schweizer System',m_sw1:'Feste Rundenzahl, niemand scheidet aus. Jede Runde gegen einen Gegner mit ähnlicher Punktzahl, nie zweimal derselbe.',m_rr:'Jeder gegen jeden',m_rr1:'Alle spielen gegen alle. Optional in Gruppen, optional mit Rückrunde.',m_gk:'Gruppen + K.O.',m_gk1:'Gruppen, danach K.O.-Runde. Optional kommen auch die besten Dritten weiter, wie bei Fußballturnieren.',m_mp:'Mehrphasig',m_mp1:'Selbst bauen: beliebig viele Phasen mit eigenem Format. Du bestimmst, wer wohin weiterkommt, auch über Phasen hinweg.',
+players:'Spieler',pcount:'Anzahl Spieler',shuf:'Reihenfolge mischen',phase:'Phase',addph:'+ Phase',delph:'Diese Phase entfernen',ptype:'Format',t_ko:'K.O.',t_de:'Doppel',t_sw:'Schweizer',t_rr:'Jeder gg. jeden',groups:'Gruppen',legs:'Runden',leg1:'Einmal',leg2:'Zweimal',rounds:'Runden',third:'Spiel um Platz 3',fin:'Finale',finS:'Einzelspiel',finD:'Mit Reset-Spiel',race:'Gewinnframes pro Match',raceF:'Gewinnframes im Finale',same:'gleich',dbl:'Doppel: wechselnde Partner',adv:'Wer kommt weiter',rk:'Plätze',to:'bis',goto:'Phase',settings:'Regeln',pw:'Punkte pro Sieg',st:'Zusatzwertung',st0:'Keine',st_bl:'Restbälle',st_pts:'Punkte',disc:'Disziplinen',dk_fixed:'Eine für alle',dk_phase:'Pro Phase',dk_round:'Pro Runde',dk_rotate:'Rotierend',dk_free:'Freie Wahl',dk_win:'Sieger wählt',dk_lose:'Verlierer wählt',start:'Turnier starten',startm:'Match starten',back:'Zurück',pend:'Wartet auf frühere Phasen',running:'Läuft',done:'Fertig',fph:'Phase beenden und weiter',nextR:'Nächste Runde',champ:'Sieger',final:'Endstand',rnd:'Runde',gf:'Großes Finale',fin2:'Finale',sf:'Halbfinale',qf:'Viertelfinale',rof:n=>`Runde der ${n}`,bye:'Freilos',grp:'Gruppe',tbd:'offen',first:n=>`Wer zuerst ${n} Frames hat`,frameN:n=>`Frame ${n}`,save:'Ergebnis speichern',edit:'Ergebnis ändern',launch:'Timer / Scoring nutzen',frames:'Frames',newM:'Neues Match',discard:'Verwerfen',manual:'Stand anpassen',undoF:'Frame zurück',fA:'Frame an',cmN:'Ein Match über mehrere Frames mit wechselnden Disziplinen, Timern und Scoring.'}};
+const tx=(k,...a)=>{let v=(T6[lang]||{})[k];if(v===undefined)v=T6.en[k];if(v===undefined)v=k;return typeof v=='function'?v(...a):v};
+let TN=null,CM=null,TV={pg:'menu'},tctx=null,TNP=0,RV={pi:0,gi:0},MCW=new WeakMap();
+const NONE=-1,DISC=['8','9','10','sn','141','op','ct','rot'],LAUNCH=['8','9','10','sn','141','op','sc','tm','ref'];
+const pw2=n=>{let p=1;while(p<n)p*=2;return p},dnm=d=>d?(d=='rot'?'Rotation':(MN[lang][d]||d)):'—';
+const tnDirty=()=>{MCW=new WeakMap()};
+function tnSave(){try{localStorage.setItem('poolclock_tn',JSON.stringify({TN,CM}))}catch(e){}}
+(function(){try{const d=JSON.parse(localStorage.getItem('poolclock_tn')||'null');if(d){TN=d.TN||null;CM=d.CM||null}}catch(e){}})();
+const mkPh=(ty,o)=>Object.assign({ty,g:1,lg:1,rn:3,third:0,se:0,race:1,rf:0,cy:1,dbl:0,disc:'',rdisc:{},out:[],state:0,ms:[],ids:[],grp:[],gen:0},o||{});
+const mkDr=()=>({k:'fixed',fixed:'9',list:['8','9','10']});
+function newTn(mode){const N=(mode=='mp'||mode=='gk')?8:4;const T={nm:'',md:mode,pl:Array.from({length:N},(_,i)=>dn(i)),pw:3,st:'',dr:mkDr(),started:0};
+T.ph=mode=='gk'?[mkPh('rr',{g:2,out:[{t:'r',a:1,b:2,d:1}]}),mkPh('ko')]:[mkPh(mode=='mp'?'rr':mode)];if(mode=='sw')T.ph[0].rn=2;return T}
+const nm=p=>p<0?tx('bye'):TN.pl[p];
+/* ---- bracket engine ---- */
+function seedOrder(P){let a=[1,2];while(a.length<P){const L=a.length*2+1,b=[];a.forEach(s=>{b.push(s);b.push(L-s)});a=b}return a}
+function add(ph,m){m=Object.assign({fr:[],fa:0,fb:0,done:0},m);m.id=ph.ms.length;ph.ms.push(m);return m.id}
+function slot(ph,s){if(s.p!==undefined)return s.p;if(s.gf!==undefined){const g=ph.ms[s.gf];return slot(ph,s.k?g.sb:g.sa)}const r=mres(ph,s.m);return r?(s.k=='w'?r.w:r.l):undefined}
+function mres(ph,id){let c=MCW.get(ph);if(!c){c={};MCW.set(ph,c)}if(id in c)return c[id];const r=mres0(ph,id);c[id]=r;return r}
+function mres0(ph,id){const m=ph.ms[id];if(m.done)return{w:m.w,l:m.l};if(m.ty=='gf2'){const g=ph.ms[m.gfid];if(g.done&&g.w!=slot(ph,g.sb))return{w:g.w,l:g.l,skip:1};return null}if(m.pa)return null;const a=slot(ph,m.sa),b=slot(ph,m.sb);if(a===undefined||b===undefined)return null;if(a===NONE&&b===NONE)return{w:NONE,l:NONE,bye:1};if(a===NONE)return{w:b,l:NONE,bye:1};if(b===NONE)return{w:a,l:NONE,bye:1};return null}
+function sides(ph,m){if(m.pa)return[m.pa,m.pb];const a=slot(ph,m.sa),b=slot(ph,m.sb);if(a===undefined||b===undefined)return null;return[[a],[b]]}
+function playable(ph,m){if(m.done)return false;if(m.ty=='gf2'&&!ph.ms[m.gfid].done)return false;if(mres(ph,m.id))return false;return !!sides(ph,m)}
+function resolved(ph,m){return m.done||!!mres(ph,m.id)}
+function dep(ph,id){return ph.ms.some(n=>{const r=(n.sa&&(n.sa.m===id||n.sa.gf===id))||(n.sb&&(n.sb.m===id||n.sb.gf===id));if(!r)return false;return n.done||dep(ph,n.id)})}
+function locked(ph,m){return ph.state==2||dep(ph,m.id)||(ph.ty=='sw'&&m.rd<ph.gen)}
+function buildKO(ph,ids){const n=ids.length,P=pw2(n),K=Math.log2(P),o=seedOrder(P),R=[];const g=i=>i<n?ids[i]:NONE;
+R[1]=[];for(let i=0;i<P/2;i++)R[1].push(add(ph,{sa:{p:g(o[2*i]-1)},sb:{p:g(o[2*i+1]-1)},ty:'k',rd:1,rk:'K1',rc:P/2,ls:K==1?undefined:1}));
+for(let r=2;r<=K;r++){R[r]=[];for(let i=0;i<P/2**r;i++)R[r].push(add(ph,{sa:{m:R[r-1][2*i],k:'w'},sb:{m:R[r-1][2*i+1],k:'w'},ty:'k',rd:r,rk:'K'+r,rc:P/2**r,ls:r<K?r:undefined}))}
+ph.fm=R[K][0];if(ph.third&&K>=2)add(ph,{sa:{m:R[K-1][0],k:'l'},sb:{m:R[K-1][1],k:'l'},ty:'t',rd:K,rk:'T',rc:1,ls:K-1,ws:K-.5})}
+function buildDE(ph,ids){const n=ids.length,P=pw2(n),K=Math.log2(P),o=seedOrder(P),W=[],L=[];const g=i=>i<n?ids[i]:NONE;
+W[1]=[];for(let i=0;i<P/2;i++)W[1].push(add(ph,{sa:{p:g(o[2*i]-1)},sb:{p:g(o[2*i+1]-1)},ty:'w',rd:1,rk:'W1',rc:P/2}));
+for(let r=2;r<=K;r++){W[r]=[];for(let i=0;i<P/2**r;i++)W[r].push(add(ph,{sa:{m:W[r-1][2*i],k:'w'},sb:{m:W[r-1][2*i+1],k:'w'},ty:'w',rd:r,rk:'W'+r,rc:P/2**r}))}
+for(let j=1;j<=2*(K-1);j++){const c=P/2**(Math.floor((j+1)/2)+1);L[j]=[];for(let i=0;i<c;i++){let sa,sb;if(j==1){sa={m:W[1][2*i],k:'l'};sb={m:W[1][2*i+1],k:'l'}}else if(j%2==0){sa={m:L[j-1][i],k:'w'};sb={m:W[j/2+1][c-1-i],k:'l'}}else{sa={m:L[j-1][2*i],k:'w'};sb={m:L[j-1][2*i+1],k:'w'}}L[j].push(add(ph,{sa,sb,ty:'l',rd:j,rk:'L'+j,rc:c,ls:j}))}}
+const gf=add(ph,{sa:{m:W[K][0],k:'w'},sb:{m:L[2*(K-1)][0],k:'w'},ty:'gf',rd:1,rk:'GF',rc:1});ph.fm=gf;
+if(!ph.se){ph.fm=add(ph,{sa:{gf:gf,k:0},sb:{gf:gf,k:1},ty:'gf2',gfid:gf,rd:1,rk:'GF2',rc:1})}}
+function buildCircle(ph,G,gi){const a=G.slice();if(a.length%2)a.push(NONE);const m=a.length,rs=m-1;let rd=0;const pairs=[];for(let r=0;r<rs;r++){const rp=[];for(let i=0;i<m/2;i++){const x=a[i],y=a[m-1-i];if(x!==NONE&&y!==NONE)rp.push((r+i)%2?[x,y]:[y,x])}pairs.push(rp);a.splice(1,0,a.pop())}
+for(let l=0;l<(ph.lg||1);l++)pairs.forEach((rp,r)=>{rd++;rp.forEach(pr=>add(ph,{sa:{p:l%2?pr[1]:pr[0]},sb:{p:l%2?pr[0]:pr[1]},gi,rd,rk:'R'+rd,ty:'r'}))})}
+function dblPods(ph,G,gi,swiss){const cnt={},gp={};G.forEach(p=>gp[p]=0);const key=(p,q,k)=>k+(p<q?p+'_'+q:q+'_'+p);
+ph.ms.forEach(m=>{if(!m.pa||(m.gi||0)!=gi)return;m.pa.concat(m.pb).forEach(p=>gp[p]++);[m.pa,m.pb].forEach(s=>{const k=key(s[0],s[1],'p');cnt[k]=(cnt[k]||0)+1});m.pa.forEach(a=>m.pb.forEach(b=>{const k=key(a,b,'o');cnt[k]=(cnt[k]||0)+1}))});
+const C=k=>cnt[k]||0,play=Math.floor(G.length/4)*4;let pool=G.slice().sort((a,b)=>gp[a]-gp[b]||Math.random()-.5).slice(0,play);
+const split=q=>{const[a,b,c,d]=q;const o=[[[a,d],[b,c]],[[a,c],[b,d]],[[a,b],[c,d]]];let best=null,bc=1e9;o.forEach(([x,y],i)=>{const cs=10*(C(key(x[0],x[1],'p'))+C(key(y[0],y[1],'p')))+x.reduce((s,p)=>s+y.reduce((t2,q2)=>t2+C(key(p,q2,'o')),0),0)+i*.01;if(cs<bc){bc=cs;best=[x,y]}});return{t:best,c:bc}};
+let bestP=null,bcost=1e9;const tries=swiss?1:250;for(let t0=0;t0<tries;t0++){let pl=pool.slice();if(swiss){const pts=TN._pt||{};pl.sort((a,b)=>(pts[b]||0)-(pts[a]||0)||a-b)}else pl.sort(()=>Math.random()-.5);let tot=0;const pods=[];for(let i=0;i<pl.length;i+=4){const s=split(pl.slice(i,i+4));tot+=s.c;pods.push(s.t)}if(tot<bcost){bcost=tot;bestP=pods}}
+return bestP||[]}
+function dblRound(ph,G,gi,rd,swiss){dblPods(ph,G,gi,swiss).forEach(t2=>add(ph,{pa:t2[0],pb:t2[1],gi,rd,rk:'R'+rd,ty:'r'}))}
+function swPairs(ph){const ids=ph.ids,R=tnStand(ph,ids,ph.ms,1),pts=p=>R[p].pts+R[p].cy;const played={},byes={};ph.ms.forEach(m=>{const sd=sides(ph,m);if(!sd)return;if(m.sb&&m.sb.p===NONE)byes[m.sa.p]=1;else if(m.sa&&m.sb){const a=sd[0][0],b=sd[1][0];played[a+'_'+b]=played[b+'_'+a]=1}});
+const L=ids.slice().sort((a,b)=>pts(b)-pts(a)||(R[b].fw-R[b].fl)-(R[a].fw-R[a].fl)||a-b);let bye=NONE;if(L.length%2){for(let i=L.length-1;i>=0;i--)if(!byes[L[i]]){bye=L[i];break}if(bye===NONE)bye=L[L.length-1];L.splice(L.indexOf(bye),1)}
+if(!ph.ms.length){const h=L.length/2,r=[];for(let i=0;i<h;i++)r.push([L[i],L[i+h]]);return{pairs:r,bye}}
+const rec=(l,strict)=>{if(!l.length)return[];const a=l[0];for(let i=1;i<l.length;i++){const b=l[i];if(strict&&played[a+'_'+b])continue;const rest=l.filter((_,k)=>k&&k!=i),r=rec(rest,strict);if(r)return[[a,b]].concat(r)}return null};
+return{pairs:rec(L,1)||rec(L,0)||[],bye}}
+function swNext(ph){if(ph.gen>=ph.rn)return;if(ph.dbl&&ph.ids.length>=4){TN._pt={};const R=tnStand(ph,ph.ids,ph.ms,1);ph.ids.forEach(p=>TN._pt[p]=R[p].pts+R[p].cy);ph.gen++;dblRound(ph,ph.ids,0,ph.gen,1);delete TN._pt}
+else{const{pairs,bye}=swPairs(ph);ph.gen++;pairs.forEach(p=>add(ph,{sa:{p:p[0]},sb:{p:p[1]},gi:0,rd:ph.gen,rk:'R'+ph.gen,ty:'r'}));if(bye!==NONE)add(ph,{sa:{p:bye},sb:{p:NONE},gi:0,rd:ph.gen,rk:'R'+ph.gen,ty:'r'})}tnDirty()}
+/* ---- standings ---- */
+const fdOf=r=>r.fw-r.fl;
+function tnCarry(p,ph){let s=0;TN.ph.forEach(q=>{if(q!==ph&&q.state==2&&q.fin&&q.fin.pts)s+=q.fin.pts[p]||0});return s}
+function sNet(f){return TN.st=='bl'?(f.w==0?[f.x[0],-f.x[0]]:[-f.x[0],f.x[0]]):[f.x[0]-f.x[1],f.x[1]-f.x[0]]}
+function tnStand(ph,ids,ml,swiss){const R={};ids.forEach(p=>R[p]={p,P:0,W:0,L:0,pts:0,fw:0,fl:0,x:0,cy:0,h:0,seed:ph.ids.indexOf(p)});
+ml.forEach(m=>{const sd=sides(ph,m);if(!sd)return;let sw=-1,bye=0;if(m.done)sw=m.sw;else{const r=mres(ph,m.id);if(r&&r.bye&&swiss){sw=r.w===sd[0][0]?0:1;bye=1}}if(sw<0)return;
+sd.forEach((side,si)=>side.forEach(p=>{const r=R[p];if(!r)return;r.P++;if(si==sw){r.W++;r.pts+=TN.pw}else r.L++;if(!bye){r.fw+=si?m.fb:m.fa;r.fl+=si?m.fa:m.fb;if(TN.st)(m.fr||[]).forEach(f=>{if(f.x)r.x+=sNet(f)[si]})}}))});
+if(swiss&&ph.cy)ids.forEach(p=>R[p].cy=tnCarry(p,ph));return R}
+function rankRows(ph,R,ml){const rows=Object.keys(R).map(k=>R[k]),by={};rows.forEach(r=>{const k=r.pts+r.cy;(by[k]=by[k]||[]).push(r)});const out=[];
+Object.keys(by).map(Number).sort((a,b)=>b-a).forEach(k=>{const g=by[k];if(g.length>1){const set={};g.forEach(r=>set[r.p]=1);ml.forEach(m=>{if(!m.done||m.pa)return;const sd=sides(ph,m);if(sd&&set[sd[0][0]]&&set[sd[1][0]])R[sd[m.sw][0]].h++})}g.sort((a,b)=>b.h-a.h||fdOf(b)-fdOf(a)||b.fw-a.fw||b.x-a.x||a.seed-b.seed);out.push(...g)});return out}
+function elim(ph,R){const st={};ph.ids.forEach(p=>st[p]=0);ph.ms.forEach(m=>{const r=mres(ph,m.id);if(!r||r.skip||m.ls===undefined)return;if(r.l>=0)st[r.l]=Math.max(st[r.l],m.ls);if(m.ws!==undefined&&r.w>=0)st[r.w]=Math.max(st[r.w],m.ws)});
+const fr=mres(ph,ph.fm);if(fr){if(fr.w>=0)st[fr.w]=100;if(fr.l>=0)st[fr.l]=99}
+return ph.ids.slice().sort((a,b)=>st[b]-st[a]||fdOf(R[b])-fdOf(R[a])||R[b].fw-R[a].fw||a-b)}
+function phRank(ph){if(ph.et=='ko'||ph.et=='de'){const R=tnStand(ph,ph.ids,ph.ms,0),o=elim(ph,R);return{order:o,grp:[o],R}}
+const sw=ph.ty=='sw',pos={},Rall={};const grp=ph.grp.map((G,gi)=>{const ml=ph.ms.filter(m=>(m.gi||0)==gi),R=tnStand(ph,G,ml,sw),rk=rankRows(ph,R,ml);rk.forEach((r,i)=>{pos[r.p]=i;Rall[r.p]=r});return rk.map(r=>r.p)});
+const order=ph.ids.slice().sort((a,b)=>pos[a]-pos[b]||(Rall[b].pts+Rall[b].cy)-(Rall[a].pts+Rall[a].cy)||fdOf(Rall[b])-fdOf(Rall[a])||Rall[b].fw-Rall[a].fw||a-b);return{order,grp,R:Rall}}
+/* ---- phases ---- */
+function phStart(pi,ids){const ph=TN.ph[pi];ph.ids=ids.slice();ph.state=1;ph.ms=[];ph.gen=0;ph.grp=[ph.ids];ph.et=ph.ty;tnDirty();
+if(ids.length<2){ph.et='rr';phFin(pi);return}
+if(ph.ty=='ko'||(ph.ty=='de'&&ids.length<3)){ph.et='ko';buildKO(ph,ph.ids)}else if(ph.ty=='de')buildDE(ph,ph.ids);
+else if(ph.ty=='rr'){const n=ids.length,g=Math.max(1,Math.min(ph.g,Math.floor(n/2))),G=Array.from({length:g},()=>[]);ids.forEach((p,i)=>{const row=Math.floor(i/g),c=i%g;G[row%2?g-1-c:c].push(p)});ph.grp=G;
+G.forEach((gr,gi)=>{if(ph.dbl&&gr.length>=4)for(let r=1;r<=ph.rn;r++)dblRound(ph,gr,gi,r,0);else buildCircle(ph,gr,gi)})}
+else swNext(ph);tnDirty()}
+function phDone(ph){return ph.state==1&&ph.ms.length>0&&ph.ms.every(m=>resolved(ph,m))&&(ph.ty!='sw'||ph.gen>=ph.rn)}
+function phFin(pi){const ph=TN.ph[pi],r=phRank(ph);const pts={},rows={};ph.ids.forEach(p=>{const x=r.R[p];pts[p]=x?x.pts:0;rows[p]=x?[x.pts,fdOf(x),x.fw,x.x]:[0,0,0,0]});ph.fin={order:r.order,grp:r.grp,pts,rows};ph.state=2;tnDirty()}
+function arrivals(pi){const out=[],seen={};TN.ph.forEach((q,qi)=>{if(qi>=pi||q.state!=2||!q.fin)return;q.out.forEach(r=>{if(r.d!=pi)return;const push=(p,sr)=>{if(!seen[p]){seen[p]=1;out.push({p,sr})}};
+if(r.t=='r')q.fin.grp.forEach(G=>{for(let k=r.a;k<=Math.min(r.b,G.length);k++)push(G[k-1],k)});else{const c=[];q.fin.grp.forEach(G=>{if(G.length>=r.r)c.push(G[r.r-1])});const rw=p=>q.fin.rows[p];c.sort((a,b)=>{const x=rw(a),y=rw(b);return y[0]-x[0]||y[1]-x[1]||y[2]-x[2]||y[3]-x[3]||a-b});c.slice(0,r.n).forEach(p=>push(p,r.r))}})});
+out.sort((a,b)=>a.sr-b.sr||tnCarry(b.p)-tnCarry(a.p)||a.p-b.p);return out.map(x=>x.p)}
+function startReady(){let ch=1;while(ch){ch=0;TN.ph.forEach((ph,pi)=>{if(pi==0||ph.state!=0)return;const fe=TN.ph.filter((q,qi)=>qi<pi&&q.out.some(r=>r.d==pi));if(fe.length&&fe.every(q=>q.state==2)){phStart(pi,arrivals(pi));ch=1}})}}
+function tnDone(){return TN.started&&!TN.ph.some(p=>p.state==1)&&TN.ph.some(p=>p.state==2)&&!TN.ph.some((p,i)=>i>0&&p.state==0&&TN.ph.some((q,qi)=>qi<i&&q.out.some(r=>r.d==i)))}
+function finalRank(){const lp={};TN.ph.forEach((ph,pi)=>{if(ph.state==0)return;ph.ids.forEach(p=>lp[p]=pi)});const pos=p=>{const ph=TN.ph[lp[p]];const o=(ph.fin||phRank(ph)).order;return o.indexOf(p)};return TN.pl.map((_,i)=>i).filter(p=>lp[p]!==undefined).sort((a,b)=>lp[b]-lp[a]||pos(a)-pos(b))}
+function tnStart(){const T=TN;T.started=1;T.ph.forEach((ph,i)=>{ph.state=0;ph.ms=[];ph.fin=null;if(ph.ty=='sw')ph.rn=Math.max(1,Math.min(ph.rn,T.pl.length-1))});phStart(0,T.pl.map((_,i)=>i));startReady();tnSave()}
+/* ---- setup helpers ---- */
+function tnCounts(){const T=TN,c=T.ph.map(()=>0);c[0]=T.pl.length;T.ph.forEach((ph,i)=>{const n=c[i],g=ph.ty=='rr'?Math.max(1,Math.min(ph.g,Math.floor(n/2))):1,sz=[];for(let k=0;k<g;k++)sz.push(Math.floor(n/g)+(k<n%g?1:0));ph.out.forEach(r=>{if(r.d<=i||r.d>=c.length)return;if(r.t=='r')sz.forEach(s=>{c[r.d]+=Math.max(0,Math.min(r.b,s)-r.a+1)});else c[r.d]+=Math.min(r.n,sz.filter(s=>s>=r.r).length)})});return c}
+function tnWarn(pi,c){const ph=TN.ph[pi],w=[];if(c[pi]<2)w.push(tx('w_few'));else if(ph.ty=='de'&&c[pi]<3)w.push(tx('w_n3'));const rr=ph.out.filter(r=>r.t=='r');for(let i=0;i<rr.length;i++)for(let j=i+1;j<rr.length;j++)if(rr[i].a<=rr[j].b&&rr[j].a<=rr[i].b){w.push(tx('w_over'));i=99;break}return w}
+const hdr=(title,back)=>`<div class=hd><div class=bkr><button class=ib data-a=${back}>${CHV}</button><h1 style="font-size:${title.length>18?20:26}px">${esc(title)}</h1></div><button class=ib data-a=st>${GEAR}</button></div>`;
+const tst=(act,at,label,val)=>`<div class=row><span>${label}</span><div class=stp><button data-a=${act} ${at} data-d=-1>−</button><b>${val}</b><button data-a=${act} ${at} data-d=1>+</button></div></div>`;
+const ttg=(act,at,label,on)=>`<div class=row><span>${label}</span><button class=tg data-a=${act} ${at}>${on?t('on'):t('off')}</button></div>`;
+const tseg=(act,items,cur,at)=>`<div class=seg style="margin-bottom:8px">${items.map(it=>`<button class="${it[0]==cur?'sel':''}" data-a=${act} data-v="${it[0]}" ${at||''}>${it[1]}</button>`).join('')}</div>`;
+const tsec=s=>`<div class=sec style="margin-top:14px">${s}</div>`;
+const chips=(act,list,sel,at)=>`<div class=rcn>${list.map(d=>`<button class="rc${sel&&sel.includes?(sel.includes(d)?' sel':''):d==sel?' sel':''}" data-a=${act} data-v=${d} ${at||''}>${dnm(d)}</button>`).join('')}</div>`;
+const DKS=['fixed','phase','round','rotate','free','win','lose'];
+function drHtml(dr,sc){const ks=sc=='cm'?['fixed','rotate','free','win','lose']:DKS;let h=tsec(tx('disc'))+`<div class=rcn style="margin-bottom:6px">${ks.map(k=>`<button class="rc${dr.k==k?' sel':''}" data-a=t_dr data-v=${k} data-s=${sc}>${tx('dk_'+k)}</button>`).join('')}</div><p style="margin:0 0 8px">${tx('dkn_'+dr.k)}</p>`;
+if(dr.k=='fixed')h+=chips('t_dfix',DISC,dr.fixed,`data-s=${sc}`);
+if(dr.k=='phase'&&sc!='cm')h+=`<p>${tx('dN')}</p>`+chips('t_dfix',DISC,dr.fixed,`data-s=${sc}`);
+if(dr.k=='rotate')h+=`<div class=info style="margin-bottom:8px"><b>${dr.list.map(dnm).join(' → ')||'—'}</b></div>`+chips('t_dls',DISC,'',`data-s=${sc}`)+`<button class=tg data-a=t_dclr data-s=${sc}>${tx('clear')}</button>`;
+if(dr.k=='round')h+=chips('t_dfix',DISC,dr.fixed,`data-s=${sc}`);return h}
+const drOf=s=>s=='cm'?CM.dr:TN.dr;
+function tnSetup(){const T=TN,n=T.pl.length,ph=T.ph[TNP]||T.ph[0],c=tnCounts(),multi=T.md=='gk'||T.md=='mp';let h=hdr(tx('m_'+T.md),'t_back');
+h+=`<input data-tn=nm value="${esc(T.nm)}" placeholder="${tx('tname')}">`+tsec(tx('players'))+`<div class=row><span>${tx('pcount')}</span><div class=stp><button data-a=t_n data-d=-1>−</button><button class=tg data-a=t_pick style="min-width:84px;white-space:nowrap">${n} ▾</button><button data-a=t_n data-d=1>+</button></div></div>`;
+h+=T.pl.map((p,i)=>`<input data-tn=p${i} value="${esc(p)}" style="border-left:6px solid ${PC[i%6]};margin-bottom:6px">`).join('')+`<button class=tg data-a=t_shuf style="margin:2px 0 4px">${tx('shuf')}</button><p>${tx('seedn')}</p>`;
+if(multi||T.ph.length>1){h+=tsec(tx('phase'))+`<div class=tabs>${T.ph.map((p,i)=>`<button class="${i==TNP?'sel':''}" data-a=t_ph data-i=${i}>${i+1} · ${tx('t_'+p.ty)}</button>`).join('')}<button data-a=t_addph>${tx('addph')}</button></div>`}
+else h+=tsec(tx('ptype'));
+h+=`<p style="margin:0 0 6px">${tx('enter',c[TNP])}${T.ph.length>1?'':''}</p>`;tnWarn(TNP,c).forEach(w=>h+=`<div class=info style="margin-bottom:6px;color:#ffb347">${w}</div>`);
+h+=tseg('t_ty',[['ko',tx('t_ko')],['de',tx('t_de')],['sw',tx('t_sw')],['rr',tx('t_rr')]],ph.ty);
+if(ph.ty=='rr'){h+=tst('t_pk','data-k=g',tx('groups'),ph.g);if(!ph.dbl)h+=tseg('t_lg',[[1,tx('leg1')],[2,tx('leg2')]],ph.lg)}
+if(ph.ty=='sw'){h+=tst('t_pk','data-k=rn',tx('rounds'),ph.rn);if(TNP>0)h+=ttg('t_pt','data-k=cy',tx('carry'),ph.cy)}
+if(ph.ty=='rr'&&ph.dbl)h+=tst('t_pk','data-k=rn',tx('rounds'),ph.rn);
+if(ph.ty=='rr'||ph.ty=='sw')h+=ttg('t_pt','data-k=dbl',tx('dbl'),ph.dbl)+(ph.dbl?`<p>${tx('dbln')}</p>`:'');
+if(ph.ty=='ko')h+=ttg('t_pt','data-k=third',tx('third'),ph.third);
+if(ph.ty=='de')h+=`<div class=sec style="margin:6px 0">${tx('fin')}</div>`+tseg('t_fse',[[1,tx('finS')],[0,tx('finD')]],ph.se?1:0);
+h+=tst('t_pk','data-k=race',tx('race'),ph.race);if(ph.ty=='ko'||ph.ty=='de')h+=tst('t_pk','data-k=rf',tx('raceF'),ph.rf||tx('same'));
+if(T.dr.k=='phase')h+=`<div class=sec style="margin:10px 0 4px">${tx('disc')}</div>`+chips('t_pdisc',DISC,ph.disc||T.dr.fixed);
+if(TNP<T.ph.length-1){h+=`<div class=sec style="margin:12px 0 6px">${tx('adv')}</div>`;if(!ph.out.length)h+=`<p>${tx('noRule')}</p>`;
+ph.out.forEach((r,i)=>{const dd=`<div class=stp><button data-a=t_ru data-i=${i} data-k=d data-d=-1>−</button><b>${r.d+1}</b><button data-a=t_ru data-i=${i} data-k=d data-d=1>+</button></div>`,
+sp=(k,v)=>`<div class=stp><button data-a=t_ru data-i=${i} data-k=${k} data-d=-1>−</button><b>${v}</b><button data-a=t_ru data-i=${i} data-k=${k} data-d=1>+</button></div>`;
+h+=r.t=='r'?`<div class="row edr"><span>${tx('rk')}</span>${sp('a',r.a)}${sp('b',r.b)}<span>→</span>${dd}<button class=ib data-a=t_delr data-i=${i} style="width:32px;height:32px">×</button></div>`:`<div class="row edr"><span>${tx('best')}</span>${sp('n',r.n)}<span>${tx('ofrank')}</span>${sp('r',r.r)}<span>→</span>${dd}<button class=ib data-a=t_delr data-i=${i} style="width:32px;height:32px">×</button></div>`});
+h+=`<div class=seg><button data-a=t_addr data-v=r>${tx('addR')}</button>${ph.ty=='rr'&&ph.g>1?`<button data-a=t_addr data-v=b>${tx('addB')}</button>`:''}</div>`;
+h+=`<p>${tx('rk')} ${'1 = '}${''}</p>`.replace(/<p>.*<\/p>/,'')}
+if(T.ph.length>1&&multi)h+=`<button class=tg data-a=t_delph style="margin-top:10px">${tx('delph')}</button>`;
+h+=tsec(tx('settings'))+tst('t_pw','',tx('pw'),T.pw)+`<div class=sec style="margin:8px 0 4px">${tx('st')}</div>`+tseg('t_st',[['',tx('st0')],['bl',tx('st_bl')],['pts',tx('st_pts')]],T.st)+`<p>${tx('stn')}</p>`;
+h+=drHtml(T.dr,'tn');const bad=c.some((x,i)=>i<T.ph.length&&(x<2||(T.ph[i].ty=='de'&&x<3&&false)))||n<3;
+h+=`<button class=big data-a=t_go ${bad?'disabled style="opacity:.4"':''} style="margin-top:14px">${tx('start')}</button>`;return h+tnOv()}
+function tnOv(){if(!TV.ov)return'';const o=TV.ov;if(o.t=='pick')return`<div id=ov><div class=wd style="max-width:380px"><h2>${tx('pcount')}</h2><div class=nums>${Array.from({length:62},(_,i)=>i+3).map(n=>`<button class="${[4,8,16,32,64].includes(n)?'hi':''}" data-a=t_pn data-v=${n}>${n}</button>`).join('')}</div><button class=big data-a=t_ovx style="background:var(--card);color:var(--txt);margin-top:12px">${t('cancel')||'×'}</button></div></div>`;
+if(o.t=='rd')return`<div id=ov><div><h2>${tx('pickRd')}</h2>${chips('t_rdset',DISC,TN.ph[o.pi].rdisc[o.rk]||TN.ph[o.pi].disc||TN.dr.fixed)}<button class=big data-a=t_ovx style="background:var(--card);color:var(--txt);margin-top:12px">×</button></div></div>`;
+if(o.t=='launch')return`<div id=ov><div><h2>${tx('launch')}</h2><p>${tx('launchN')}</p>${chips('t_lgm',LAUNCH,'')}<button class=big data-a=t_ovx style="background:var(--card);color:var(--txt);margin-top:12px">×</button></div></div>`;return''}
+/* ---- run view ---- */
+function rlab(m){const k=m.rk;if(k[0]=='K')return m.rc==1?tx('fin2'):m.rc==2?tx('sf'):m.rc==4?tx('qf'):tx('rof',m.rc*2);if(k=='T')return tx('third2');if(k[0]=='W')return tx('wb')+' '+k.slice(1);if(k[0]=='L')return tx('lb')+' '+k.slice(1);if(k=='GF')return tx('gf');if(k=='GF2')return tx('gf2');return tx('rnd')+' '+k.slice(1)}
+function srcName(ph,s){if(s.p!==undefined)return nm(s.p);const v=slot(ph,s);if(v!==undefined)return nm(v);if(s.m!==undefined)return(s.k=='w'?tx('win'):tx('los'))+' #'+(s.m+1);return tx('tbd')}
+function mCard(ph,pi,m){const sd=sides(ph,m),r=mres(ph,m.id);if(m.ty=='gf2'&&r&&r.skip)return'';const names=[0,1].map(i=>sd?sd[i].map(nm).join(' & '):srcName(ph,i?m.sb:m.sa));
+if(r&&r.bye)return`<div class="mcd tb"><div class=ms><div><span>${esc(names[0])}</span></div><div><span>${esc(names[1])}</span></div></div></div>`;
+const pl=playable(ph,m),dn=m.done;const cl=dn?'dn':pl?'nx':'tb';const w=dn?m.sw:-1;
+return`<div class="mcd ${cl}" ${(pl||dn)?`data-a=t_m data-p=${pi} data-i=${m.id}`:''}><div class=ms>${[0,1].map(i=>`<div class="${w<0?'':w==i?'w':'l'}"><span>${esc(names[i])}</span><span>${dn?(i?m.fb:m.fa):''}</span></div>`).join('')}</div><div class=go>${dn?'':pl?'▶':''}<small style="font-size:10px;color:var(--mut)">#${m.id+1}</small></div></div>`}
+function tbl(ph,ids,ml,adv){const sw=ph.ty=='sw',R=tnStand(ph,ids,ml,sw),rk=rankRows(ph,R,ml),stt=TN.st,rows=ph.state==2&&ph.fin?null:null;
+return`<table class=tbl><tr><th>#</th><th></th><th>${tx('tP')}</th><th>${tx('tW')}</th><th>${tx('tL')}</th><th>${tx('tFD')}</th>${stt?'<th>±</th>':''}<th>${tx('tPts')}</th></tr>${rk.map((r,i)=>`<tr${adv&&adv(i+1)?' class=adv':''}><td>${i+1}</td><td class=nm>${esc(nm(r.p))}</td><td>${r.P}</td><td>${r.W}</td><td>${r.L}</td><td>${fdOf(r)>0?'+':''}${fdOf(r)}</td>${stt?`<td>${r.x>0?'+':''}${r.x}</td>`:''}<td><b>${r.pts+r.cy}</b></td></tr>`).join('')}</table>`}
+function advFn(ph,gsz){if(!ph.out.length)return null;const ranks={};ph.out.forEach(r=>{if(r.t=='r')for(let k=r.a;k<=r.b;k++)ranks[k]=1});return k=>ranks[k]}
+function tnRun(){const T=TN,ph=T.ph[RV.pi]||T.ph[0],pi=T.ph.indexOf(ph);let h=hdr(T.nm||tx('m_'+T.md),'t_back');const done=tnDone();
+if(done){const fr=finalRank();h+=`<div class=info style="text-align:center;margin-bottom:10px"><div style="font-size:13px">${tx('champ')}</div><div style="font-size:30px;font-weight:800;color:#ffd23f">🏆 ${esc(nm(fr[0]))}</div></div><div class=info style="margin-bottom:10px"><b>${tx('final')}</b><br>${fr.map((p,i)=>`${i+1}. ${esc(nm(p))}`).join('<br>')}</div>`}
+if(T.ph.length>1)h+=`<div class=tabs>${T.ph.map((p,i)=>`<button class="${i==pi?'sel':''}" data-a=t_tab data-i=${i}>${i+1} · ${tx('t_'+p.ty)}${p.state==2?' ✓':p.state==1?' ●':''}</button>`).join('')}</div>`;
+const dk=T.dr.k;h+=`<p style="margin:0 0 8px">${ph.state==0?tx('pend'):ph.state==1?tx('running'):tx('done')} · ${tx('t_'+ph.ty)} · ${ph.ids.length||''} ${tx('players').toLowerCase()}${dk=='phase'?' · '+dnm(ph.disc||T.dr.fixed):dk=='fixed'?' · '+dnm(T.dr.fixed):''}</p>`;
+if(ph.state==0){return h+tnOv()}
+const et=ph.et;
+if(et=='ko'||et=='de'){let last='';ph.ms.forEach(m=>{const c=mCard(ph,pi,m);if(!c)return;if(m.rk!=last){last=m.rk;h+=`<div class=rdh><span>${rlab(m)}</span>${dk=='round'&&ph.state==1?`<button class=lnk data-a=t_rd data-p=${pi} data-k=${m.rk}>${dnm(ph.rdisc[m.rk]||ph.disc||T.dr.fixed)} ✎</button>`:''}</div>`}h+=c})}
+else{const g=ph.grp.length;if(g>1)h+=`<div class=tabs>${ph.grp.map((_,i)=>`<button class="${i==RV.gi?'sel':''}" data-a=t_gt data-i=${i}>${tx('grp')} ${String.fromCharCode(65+i)}</button>`).join('')}</div>`;const gi=Math.min(RV.gi,g-1),ml=ph.ms.filter(m=>(m.gi||0)==gi);
+h+=tbl(ph,ph.grp[gi],ml,advFn(ph));let last='';ml.forEach(m=>{const c=mCard(ph,pi,m);if(!c)return;if(m.rk!=last){last=m.rk;h+=`<div class=rdh><span>${rlab(m)}</span>${dk=='round'&&ph.state==1?`<button class=lnk data-a=t_rd data-p=${pi} data-k=${m.rk}>${dnm(ph.rdisc[m.rk]||ph.disc||T.dr.fixed)} ✎</button>`:''}</div>`}h+=c})}
+if(ph.state==1&&ph.ty=='sw'&&ph.gen<ph.rn&&ph.ms.every(m=>resolved(ph,m)))h+=`<button class=big data-a=t_sw>${tx('nextR')} (${ph.gen+1}/${ph.rn})</button>`;
+if(phDone(ph))h+=`<button class=big data-a=t_fin data-i=${pi}>${tx('fph')}</button><p>${tx('fphn')}</p>`;
+return h+tnOv()}
+/* ---- match screen ---- */
+function mtCtx(){const v=TV.mt;if(v.src=='cm'){const m=CM.m;return{src:'cm',m,ph:null,dr:CM.dr,race:CM.race,st:CM.st||'',na:[CM.n[0]],nb:[CM.n[1]],lab:tx('cm')}}
+const ph=TN.ph[v.pi],m=ph.ms[v.id],sd=sides(ph,m),fin=m.ty=='gf'||m.ty=='gf2'||(ph.et=='ko'&&m.ty=='k'&&m.rc==1);return{src:'tn',pi:v.pi,m,ph,dr:TN.dr,race:(fin&&ph.rf)?ph.rf:ph.race,st:TN.st,na:sd[0].map(nm),nb:sd[1].map(nm),lab:rlab(m)+' · #'+(m.id+1)}}
+function discAuto(mx,idx){const dr=mx.dr,ph=mx.ph;if(dr.k=='fixed')return dr.fixed;if(dr.k=='phase')return(ph&&ph.disc)||dr.fixed;if(dr.k=='round')return(ph&&(ph.rdisc[mx.m.rk]||ph.disc))||dr.fixed;if(dr.k=='rotate')return dr.list[idx%dr.list.length]||dr.fixed;return null}
+function mtLocked(mx){return mx.src=='tn'&&locked(mx.ph,mx.m)}
+function mtView(){const mx=mtCtx(),m=mx.m,A=mx.na.join(' & '),B=mx.nb.join(' & '),dr=mx.dr,idx=m.fr.length,auto=discAuto(mx,idx),lk=mtLocked(mx);
+let h=hdr(mx.lab,'t_back');
+h+=`<div style="display:flex;justify-content:space-between;text-align:center;margin-top:6px"><div style="flex:1;font-size:19px;font-weight:800;color:${PC[0]}">${esc(A)}</div><div style="flex:1;font-size:19px;font-weight:800;color:${PC[1]}">${esc(B)}</div></div><div class=mscore><span style="flex:1;text-align:center;color:${PC[0]}">${m.fa}</span><span style="color:var(--mut)">:</span><span style="flex:1;text-align:center;color:${PC[1]}">${m.fb}</span></div><p style="text-align:center;margin:0">${tx('first',mx.race)}</p>`;
+const reached=m.fa>=mx.race||m.fb>=mx.race;
+if(m.done){h+=`<div class=info style="text-align:center;margin:12px 0"><b>🏆 ${esc(m.sw==0?A:B)}</b></div>`+(lk?`<p>${tx('locked')}</p>`:`<button class=big data-a=t_edit style="background:var(--card);color:var(--txt)">${tx('edit')}</button>`)}
+else{
+if(auto)h+=`<div class=info style="margin:10px 0"><b>${tx('frameN',idx+1)}</b> · ${tx('discL')}: <b>${dnm(auto)}</b></div>`;
+else{const last=m.fr[idx-1],ch=!last||dr.k=='free'?-1:(dr.k=='win'?last.w:1-last.w);if(!m.nd)m.nd=last?last.d:dr.fixed;h+=`<div class=info style="margin:10px 0 6px"><b>${tx('frameN',idx+1)}</b>${ch>=0?' · '+tx('chosenBy',esc(ch?B:A)):''}<br>${tx('pickD')}</div>`+chips('t_nd',DISC,m.nd)}
+if(mx.st){m.sx=m.sx||[0,0];h+=mx.st=='bl'?tst('t_sx','data-s=0',tx('sxBl'),m.sx[0]):tst('t_sx','data-s=0',tx('sxP')+' · '+esc(mx.na[0]),m.sx[0])+tst('t_sx','data-s=1',tx('sxP')+' · '+esc(mx.nb[0]),m.sx[1])}
+h+=`<div style="display:flex;margin:8px 0"><button class=big data-a=t_fr data-v=0 style="margin:0 4px 0 0;background:${PC[0]};padding:18px 6px;font-size:16px">${tx('fA')}<br>${esc(A)}</button><button class=big data-a=t_fr data-v=1 style="margin:0 0 0 4px;background:${PC[1]};padding:18px 6px;font-size:16px">${tx('fA')}<br>${esc(B)}</button></div>`;
+h+=`<div class=seg><button data-a=t_fu ${m.fr.length?'':'disabled'}>${tx('undoF')}</button></div>`;
+h+=`<div class=sec style="margin:12px 0 4px">${tx('manual')}</div><div style="display:flex">${[0,1].map(s=>`<div class=stp style="flex:1;justify-content:center"><button data-a=t_ms data-s=${s} data-d=-1>−</button><b style="min-width:36px;color:${PC[s]}">${s?m.fb:m.fa}</b><button data-a=t_ms data-s=${s} data-d=1>+</button></div>`).join('')}</div>`;
+h+=`<button class=big data-a=t_save ${m.fa==m.fb?'disabled style="opacity:.35"':''} style="margin-top:12px;${reached&&m.fa!=m.fb?'box-shadow:0 0 18px var(--teal)':''}">${tx('save')}</button>`}
+if(m.fr.length){h+=`<div class=sec style="margin-top:14px">${tx('frames')}</div><div class=info>${m.fr.map((f,i)=>`${i+1}. ${dnm(f.d)} · ${esc(f.w?B:A)}${f.x?(mx.st=='bl'?` (${f.x[0]})`:` (${f.x[0]}:${f.x[1]})`):''}`).join('<br>')}</div>`}
+if(!m.done)h+=`<button class=tg data-a=t_launchov style="margin-top:12px">${tx('launch')}</button>`;
+if(mx.src=='cm')h+=`<button class=tg data-a=t_cmnew style="margin:12px 0 0 8px">${tx('newM')}</button>`;
+return h+tnOv()}
+/* ---- combi setup + menu ---- */
+function cmSetup(){let h=hdr(tx('cm'),'t_back')+`<p>${tx('cmN')}</p>`;
+if(CM&&CM.started)h+=`<div class=tcd data-a=t_cmres><b>${tx('res')}: ${esc(CM.n[0])} ${CM.m.fa} : ${CM.m.fb} ${esc(CM.n[1])}</b></div>`;
+CM=CM||newCm();h+=tsec(tx('players'))+[0,1].map(i=>`<input data-tn=c${i} value="${esc(CM.n[i])}" style="border-left:6px solid ${PC[i]};margin-bottom:6px">`).join('')+tst('t_cmr','',tx('race'),CM.race)+`<div class=sec style="margin:8px 0 4px">${tx('st')}</div>`+tseg('t_cmst',[['',tx('st0')],['bl',tx('st_bl')],['pts',tx('st_pts')]],CM.st||'')+drHtml(CM.dr,'cm')+`<button class=big data-a=t_cmgo style="margin-top:14px">${tx('startm')}</button>`;return h}
+const newMatch=()=>({fr:[],fa:0,fb:0,done:0});
+function newCm(){xNames();return{n:[xn[0]||dn(0),xn[1]||dn(1)],race:3,st:'',dr:mkDr(),m:newMatch(),started:0}}
+function tnMenu(){let h=hdr(tx('tn'),'t_back');if(TN&&TN.started){const done=tnDone();h+=`<div class=tcd data-a=t_res><b>${tx('runT')}: ${esc(TN.nm||tx('m_'+TN.md))}</b><span>${TN.pl.length} ${tx('players').toLowerCase()} · ${done?tx('done'):tx('running')}</span></div><button class=tg data-a=t_disc style="margin-bottom:12px">${tx('dis')}</button>`}
+h+=`<button class=big data-a=t_new>${tx('newT')}</button>`;return h}
+function tnModes(){let h=hdr(tx('choose'),'t_back');['ko','de','sw','rr','gk','mp'].forEach(m=>h+=`<div class=tcd data-a=t_mode data-v=${m}><b>${tx('m_'+m)}</b><span>${tx('m_'+m+'1')}</span></div>`);return h}
+function tnRender(){view='setup';S=null;document.body.classList.remove('bfr');const old=document.querySelector('.setup'),y=(old&&TV.last==TV.pg)?old.scrollTop:0;TV.last=TV.pg;let h;
+try{h=TV.pg=='menu'?tnMenu():TV.pg=='modes'?tnModes():TV.pg=='setup'?tnSetup():TV.pg=='run'?tnRun():TV.pg=='match'?mtView():cmSetup()}catch(e){h=`<div class=info>Error: ${esc(String(e))}</div>`;console.error(e)}
+$('#app').innerHTML=`<div class=col><div class=setup>${h}</div></div>`;const n=document.querySelector('.setup');if(n&&y)n.scrollTop=y;fit()}
+function tnOpen(){TV.ov=null;TV.pg=game=='cm'?'cmset':'menu';tnRender()}
+function tnBack(){const g=TV.pg;TV.ov=null;if(g=='menu'||g=='cmset'){home0();return}if(g=='modes'){TV.pg='menu'}else if(g=='setup'){TV.pg='modes'}else if(g=='run'){TV.pg='menu'}else if(g=='match'){TV.pg=TV.mt.src=='cm'?'cmset':'run'}tnRender()}
+/* ---- actions ---- */
+function mtAddFrame(mx,side,d,x){const m=mx.m;m.fr.push(x?{d,w:side,x}:{d,w:side});side?m.fb++:m.fa++;m.nd='';tnSave()}
+function mtSave(mx){const m=mx.m;if(m.fa==m.fb)return;m.sw=m.fa>m.fb?0:1;m.done=1;if(mx.ph){const sd=sides(mx.ph,m);if(!m.pa){m.w=sd[m.sw][0];m.l=sd[1-m.sw][0]}}tnDirty();tnSave()}
+function tnClick(e){const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(a.slice(0,2)!='t_'&&a!='tfd')return;e.stopPropagation();try{if(ac&&ac.state!='running')ac.resume()}catch(x){}
+const d=+b.dataset.d,v=b.dataset.v,T=TN;let re=1;
+const mx0=()=>mtCtx();
+switch(a){
+case't_back':tnBack();return;
+case't_new':TV.pg='modes';break;
+case't_mode':TN=newTn(v);TNP=0;TV.pg='setup';break;
+case't_res':TV.pg='run';RV.pi=0;RV.gi=0;{const r=TN.ph.findIndex(p=>p.state==1);if(r>=0)RV.pi=r}break;
+case't_disc':if(Date.now()<sureT){TN=null;tnSave()}else{sureT=Date.now()+3000;b.textContent=tx('dis')+'?';re=0}break;
+case't_n':{const n=T.pl.length+d;if(n>=3&&n<=64){if(d>0)T.pl.push(dn(n-1));else T.pl.pop();tnAuto()}}break;
+case't_pick':TV.ov={t:'pick'};break;
+case't_pn':{const n=+v;while(T.pl.length<n)T.pl.push(dn(T.pl.length));T.pl.length=n;tnAuto();TV.ov=null}break;
+case't_ovx':TV.ov=null;break;
+case't_shuf':for(let i=T.pl.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[T.pl[i],T.pl[j]]=[T.pl[j],T.pl[i]]}break;
+case't_ph':TNP=+b.dataset.i;break;
+case't_addph':{const L=T.ph[T.ph.length-1];if(!L.out.length)L.out.push({t:'r',a:1,b:2,d:T.ph.length});T.ph.push(mkPh('ko'));TNP=T.ph.length-1}break;
+case't_delph':{const i=TNP;T.ph.splice(i,1);T.ph.forEach(p=>{p.out=p.out.filter(r=>r.d!=i).map(r=>{if(r.d>i)r.d--;return r})});TNP=Math.max(0,Math.min(TNP,T.ph.length-1))}break;
+case't_ty':T.ph[TNP].ty=v;break;
+case't_lg':T.ph[TNP].lg=+v;break;
+case't_fse':T.ph[TNP].se=+v;break;
+case't_pk':{const ph=T.ph[TNP],k=b.dataset.k,R={race:[1,9],rf:[0,9],g:[1,8],rn:[1,20]}[k];ph[k]=Math.max(R[0],Math.min(R[1],ph[k]+d));if(k=='rn')ph.rt=1}break;
+case't_pt':{const ph=T.ph[TNP],k=b.dataset.k;ph[k]=ph[k]?0:1}break;
+case't_pdisc':T.ph[TNP].disc=v;break;
+case't_ru':{const ph=T.ph[TNP],r=ph.out[+b.dataset.i],k=b.dataset.k;if(k=='d')r.d=Math.max(TNP+1,Math.min(T.ph.length-1,r.d+d));else if(k=='n')r.n=Math.max(0,Math.min(16,r.n+d));else{r[k]=Math.max(1,Math.min(64,r[k]+d));if(k=='a'&&r.b<r.a)r.b=r.a;if(k=='b'&&r.b<r.a)r.a=r.b}}break;
+case't_addr':{const ph=T.ph[TNP],last=ph.out[ph.out.length-1],dd=last?last.d:TNP+1;if(v=='r'){const nx=last&&last.t=='r'?last.b+1:1;ph.out.push({t:'r',a:nx,b:nx,d:dd})}else{const mx=ph.out.filter(r=>r.t=='r').reduce((s,r)=>Math.max(s,r.b),0);ph.out.push({t:'b',r:mx+1,n:1,d:dd})}}break;
+case't_delr':T.ph[TNP].out.splice(+b.dataset.i,1);break;
+case't_pw':T.pw=Math.max(1,Math.min(9,T.pw+d));break;
+case't_st':T.st=v;break;
+case't_dr':drOf(b.dataset.s).k=v;break;
+case't_dfix':drOf(b.dataset.s).fixed=v;break;
+case't_dls':drOf(b.dataset.s).list.push(v);break;
+case't_dclr':drOf(b.dataset.s).list=[];break;
+case't_go':readIn();tnStart();TV.pg='run';RV.pi=0;RV.gi=0;break;
+case't_tab':RV.pi=+b.dataset.i;RV.gi=0;break;
+case't_gt':RV.gi=+b.dataset.i;break;
+case't_m':TV.mt={src:'tn',pi:+b.dataset.p,id:+b.dataset.i};TV.pg='match';break;
+case't_sw':swNext(T.ph[RV.pi]);tnSave();break;
+case't_fin':phFin(+b.dataset.i);startReady();{const r=T.ph.findIndex(p=>p.state==1);if(r>=0&&T.ph[RV.pi].state==2)RV.pi=r}tnSave();break;
+case't_rd':TV.ov={t:'rd',pi:+b.dataset.p,rk:b.dataset.k};break;
+case't_rdset':{const o=TV.ov;T.ph[o.pi].rdisc[o.rk]=v;TV.ov=null;tnSave()}break;
+case't_fr':{const mx=mx0(),m=mx.m,side=+v,auto=discAuto(mx,m.fr.length),dd=auto||m.nd||mx.dr.fixed;let x=null;if(mx.st){m.sx=m.sx||[0,0];x=mx.st=='bl'?[m.sx[0]]:[m.sx[0],m.sx[1]];m.sx=[0,0]}mtAddFrame(mx,side,dd,x)}break;
+case't_fu':{const mx=mx0(),m=mx.m,f=m.fr.pop();if(f){f.w?m.fb=Math.max(0,m.fb-1):m.fa=Math.max(0,m.fa-1);tnSave()}}break;
+case't_ms':{const m=mx0().m,s=+b.dataset.s;if(s)m.fb=Math.max(0,m.fb+d);else m.fa=Math.max(0,m.fa+d);tnSave()}break;
+case't_nd':mx0().m.nd=v;break;
+case't_sx':{const m=mx0().m;m.sx=m.sx||[0,0];const s=+b.dataset.s;m.sx[s]=Math.max(0,m.sx[s]+d)}break;
+case't_save':{const mx=mx0();mtSave(mx);TV.pg=mx.src=='cm'?'match':'run'}break;
+case't_edit':{const m=mx0().m;m.done=0;delete m.sw;delete m.w;delete m.l;tnDirty();tnSave()}break;
+case't_launchov':TV.ov={t:'launch'};break;
+case't_lgm':break;
+case't_cmnew':CM.m=newMatch();CM.started=1;tnSave();break;
+case't_cmres':TV.mt={src:'cm'};TV.pg='match';break;
+case't_cmr':CM.race=Math.max(1,Math.min(15,CM.race+d));break;
+case't_cmst':CM.st=v;break;
+case't_cmgo':readIn();if(!CM.started||!CM.m||CM.m.done||CM.m.fr.length||CM.m.fa||CM.m.fb)CM.m=newMatch();CM.started=1;tnSave();TV.mt={src:'cm'};TV.pg='match';break;
+case'tfd':{const mx=mtCtx(),side=S.w,gm=game;mtAddFrame(mx,side,String(gm));tctx=null;home0();TV.pg='match';break}
+}
+if(a=='t_lgm'&&LAUNCH.includes(v)){const mx=mtCtx();tctx={back:1};names=[mx.na.join(' & '),mx.nb.join(' & ')];xn[0]=names[0];xn[1]=names[1];game=/^(8|9|10)$/.test(v)?+v:v;TV.ov=null;setup();return}
+tnSave();if(re)tnRender()}
+function tnAuto(){const T=TN,n=T.pl.length;T.ph.forEach(p=>{if(p.ty=='sw'&&!p.rt)p.rn=Math.max(2,Math.ceil(Math.log2(n)))})}
+function readIn(){document.querySelectorAll('[data-tn]').forEach(i=>tnIn(i))}
+function tnIn(i){const k=i.dataset.tn,v=i.value;if(k=='nm')TN.nm=v;else if(k[0]=='p'&&TN)TN.pl[+k.slice(1)]=v.trim()||dn(+k.slice(1));else if(k[0]=='c'&&CM)CM.n[+k.slice(1)]=v.trim()||dn(+k.slice(1))}
+$('#app').addEventListener('click',tnClick,true);
+$('#app').addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.tn!==undefined){tnIn(e.target);tnSave()}});
+function home(){if(tctx&&tctx.back){tctx=null;home0();TV.pg='match';tnRender();return}home0()}
+/* ===== v0.0.29: scorer ===== */
+const S7={en:{scT:'Scorer',scN:'Like pen and paper. Tap a player to add or deduct points.',cols:'Columns',rows:'Rows',layout:'Layout',race:'Race to',off:'off',aab:'Auto abbreviations',abp:'Abbr.',tms:'Countdown button',start:'Start scoring',resume:'Resume scoring',add:'Add',ded:'Deduct',toGo:n=>`${n} to go`,editT:'Edit',editE:'Edit entry',del:'Delete entry',winQ:n=>`Reached ${n}. Winner?`,keep:'Keep scoring',done:'Done',timer:'Timer',nw:'New',pls:'Players',score:'Score',sv:'Save'},
+de:{scT:'Scorer',scN:'Wie Stift und Papier. Tippe auf einen Spieler, um Punkte zu addieren oder abzuziehen.',cols:'Spalten',rows:'Zeilen',layout:'Layout',race:'Ziel',off:'aus',aab:'Automatische Kürzel',abp:'Kürzel',tms:'Countdown-Button',start:'Scoring starten',resume:'Scoring fortsetzen',add:'Addieren',ded:'Abziehen',toGo:n=>`noch ${n}`,editT:'Bearbeiten',editE:'Eintrag ändern',del:'Eintrag löschen',winQ:n=>`${n} erreicht. Gewinner?`,keep:'Weiter punkten',done:'Fertig',timer:'Timer',nw:'Neu',pls:'Spieler',score:'Stand',sv:'Speichern'}};
+const sx=(k,...a)=>{let v=(S7[lang]||{})[k];if(v===undefined)v=S7.en[k];return typeof v=='function'?v(...a):v};
+let SCO=null,SCV={pg:'set',sheet:null,amt:'',ed:0,win:null,toEnd:1,tEnd:0},scIv=0;
+try{SCO=JSON.parse(localStorage.getItem('poolclock_sc')||'null')}catch(e){}
+const scSave=()=>{try{localStorage.setItem('poolclock_sc',JSON.stringify(SCO))}catch(e){}};
+const scNew=()=>({n:[0,1,2].map(dn),ab:['','',''],auto:1,tg:51,dir:'c',tm:30,e:[[],[],[]],started:0,h:[]});
+const scTot=p=>SCO.e[p].reduce((a,b)=>a+b,0);
+function scAbbr(){const N=SCO.n.map((s,i)=>(s||'').trim()||dn(i)),n=N.length,A=Array(n).fill(''),L=N.map(s=>s.toLowerCase());
+if(!SCO.auto){N.forEach((s,i)=>A[i]=SCO.ab[i]||s.slice(0,4));return A}
+const fl=N.map(s=>s[0].toUpperCase()),claimed={};SCO.ab.forEach(x=>{if(x)claimed[x.toLowerCase()]=1});
+for(let i=0;i<n;i++){if(SCO.ab[i]){A[i]=SCO.ab[i];continue}const g=[];for(let j=0;j<n;j++)if(j!=i&&!SCO.ab[j]&&L[j][0]==L[i][0])g.push(j);if(!g.length){A[i]=fl[i];claimed[fl[i].toLowerCase()]=1;continue}
+const uq=[],ot=[];for(let p=1;p<L[i].length;p++)(g.every(j=>L[j][p]!==L[i][p])?uq:ot).push(p);let f=null;for(const p of uq.concat(ot)){const c=fl[i]+N[i][p].toLowerCase();if(!claimed[c.toLowerCase()]){f=c;break}}if(f){A[i]=f;claimed[f.toLowerCase()]=1}else A[i]=null}
+const cnt={};for(let i=0;i<n;i++)if(A[i]===null){cnt[fl[i]]=(cnt[fl[i]]||0)+1;A[i]=fl[i]+cnt[fl[i]]}return A}
+function scH(){SCO.h.push(JSON.stringify(SCO.e));if(SCO.h.length>80)SCO.h.shift()}
+const SHDR=(title,back)=>`<div class=hd><div class=bkr><button class=ib data-a=${back}>${CHV}</button><h1 style="font-size:26px">${title}</h1></div><button class=ib data-a=st>${GEAR}</button></div>`;
+function scSetup(){const n=SCO.n.length,ab=scAbbr();let h=SHDR(sx('scT'),'s_back')+`<p>${sx('scN')}</p>`;
+if(SCO.started&&SCO.e.some(e=>e.length))h+=`<div class=tcd data-a=s_res><b>${sx('resume')}</b><span>${SCO.n.map((s,i)=>esc(ab[i])+' '+scTot(i)).join(' · ')}</span></div>`;
+h+=`<div class=sec style="margin-top:12px">${sx('pls')}</div><div class=row><span>${sx('pls')}</span><div class=stp><button data-a=s_n data-d=-1>−</button><b>${n}</b><button data-a=s_n data-d=1>+</button></div></div>`;
+h+=SCO.n.map((s,i)=>`<div style="display:flex;margin-bottom:6px"><input data-sc=n${i} value="${esc(s)}" style="border-left:6px solid ${PC[i%6]};flex:1"><input data-sc=a${i} value="${esc(SCO.ab[i]||'')}" placeholder="${esc(ab[i])}" maxlength=4 style="width:76px;margin-left:6px;text-align:center"></div>`).join('');
+h+=`<div class=row><span>${sx('aab')}</span><button class=tg data-a=s_aab>${SCO.auto?t('on'):t('off')}</button></div>`;
+h+=`<div class=row><span>${sx('layout')}</span><div class=seg style="flex:none;width:210px"><button class="${SCO.dir=='c'?'sel':''}" data-a=s_dir data-v=c style="padding:10px 2px">${sx('cols')}</button><button class="${SCO.dir=='r'?'sel':''}" data-a=s_dir data-v=r style="padding:10px 2px">${sx('rows')}</button></div></div>`;
+h+=scTgRow()+`<div class=row><span>${sx('tms')}</span><div class=stp><button data-a=s_tms data-d=-5>−</button><b>${SCO.tm}s</b><button data-a=s_tms data-d=5>+</button></div></div>`;
+h+=`<button class=big data-a=s_go style="margin-top:12px">${sx('start')}</button>`;return h}
+const scTgRow=()=>`<div class=row><span>${sx('race')}</span><div class=stp><button data-a=s_tg data-d=-10 style="width:42px;font-size:13px">−10</button><button data-a=s_tg data-d=-1 style="width:34px">−</button><b style="min-width:42px">${SCO.tg||sx('off')}</b><button data-a=s_tg data-d=1 style="width:34px">+</button><button data-a=s_tg data-d=10 style="width:42px;font-size:13px">+10</button></div></div>`;
+function scCell(p,k,tot,d,last){return`<div class="sce${last?' last':''}" ${k>0?`data-a=s_ent data-p=${p} data-i=${k-1}`:''}><b>${tot}</b>${k>0?`<i style="color:${d<0?'#ff6f6f':'#5eead4'}">${d>0?'+':''}${d}</i>`:''}</div>`}
+const PLUS=i=>`<button class=sca data-a=s_add data-p=${i} style="--pc:${PC[i%6]}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><b>+</b></button>`;
+function scBar(){if(!SCV.tEnd)return`<button class=sctb id=sctb data-a=s_tm><span class=tbl2>⏱ ${sx('timer')} ${SCO.tm}s</span></button>`;const r=Math.max(0,SCV.len-(Date.now()-SCV.t0)/1000),sc=Math.ceil(r-1e-6);return`<button class="sctb run${sc<=5?' d':sc<=10?' w':''}" id=sctb data-a=s_tm><i id=sctf style="width:${r/SCV.len*100}%"></i><span class=tbl2 id=sctn>${sc>=60?mm(sc):sc}</span></button>`}
+function scSched(){if(!cfg.TK||!ac||!SCV.tEnd)return;const now=Date.now(),end=SCV.t0+SCV.len*1000;while(SCV.nb<now+300&&SCV.nb<end){clkAt(ac.currentTime+Math.max(0,(SCV.nb-now)/1000),SCV.bi%4);SCV.bi++;SCV.nb+=250}}
+function scRun(){const n=SCO.n.length,T=SCO.e.map((_,i)=>scTot(i)),ab=scAbbr(),tg=SCO.tg,col=SCO.dir=='c';
+const run=p=>{let s=0;const r=[[0,0]];SCO.e[p].forEach(d=>{s+=d;r.push([s,d])});return r};
+const win=i=>tg>0&&T[i]>=tg,gap=i=>T[i]-Math.max(...T.filter((_,j)=>j!=i)),
+inf=i=>`<div class=scf style="--pc:${PC[i%6]}">${tg>0?`<span>${win(i)?'🏁':sx('toGo',tg-T[i])}</span>`:''}<span>${gap(i)>0?'+':''}${gap(i)}</span></div>`;
+let h=`<div class=scw><div class=top><button data-a=s_undo>${t('undo')}</button><span id=st>${sx('scT').toUpperCase()}${tg?' · '+tg:''}</span><span class=r><button data-a=s_edit>${typeof EDB!='undefined'?'✎':'✎'}</button><button data-a=s_new id=nw>${sx('nw')}</button></span></div>`;
+const cur=i=>{const r=run(i),k=r.length-1;return scCell(i,k,r[k][0],r[k][1],1)};
+if(col){h+=`<div class=scg>${SCO.n.map((_,i)=>`<button class="sch${win(i)?' w':''}" data-a=s_add data-p=${i} style="--pc:${PC[i%6]}">${esc(ab[i])}</button>`).join('')}</div><div class=scbd id=scbd><div class=scin id=scin>${SCO.n.map((_,i)=>{const r=run(i).slice(0,-1);return`<div class=scc data-a=s_add data-p=${i} style="--pc:${PC[i%6]}">${r.map((x,k)=>scCell(i,k,x[0],x[1],0)).join('')}</div>`}).join('')}</div></div><div class="scg scu" style="margin-top:2px">${SCO.n.map((_,i)=>`<div class=scq style="--pc:${PC[i%6]}">${cur(i)}</div>`).join('')}</div><div class=scg>${SCO.n.map((_,i)=>PLUS(i)).join('')}</div><div class=scg>${SCO.n.map((_,i)=>inf(i)).join('')}</div>`}
+else{h+=`<div class=scr><div class=scl>${SCO.n.map((_,i)=>`<button class="sch${win(i)?' w':''}" data-a=s_add data-p=${i} style="--pc:${PC[i%6]}">${esc(ab[i])}</button>`).join('')}</div><div class=scbd id=scbd><div class=scin id=scin>${SCO.n.map((_,i)=>{const r=run(i).slice(0,-1);return`<div class=scrow data-a=s_add data-p=${i} style="--pc:${PC[i%6]}">${r.map((x,k)=>scCell(i,k,x[0],x[1],0)).join('')}</div>`}).join('')}</div></div><div class=scv>${SCO.n.map((_,i)=>`<div class=scq style="--pc:${PC[i%6]}">${cur(i)}</div>`).join('')}</div><div class=scp>${SCO.n.map((_,i)=>PLUS(i)).join('')}</div><div class=scl2>${SCO.n.map((_,i)=>inf(i)).join('')}</div></div>`}
+h+=scBar()+`</div>`;return h+scOv()}
+function scOv(){if(SCV.win!==null){const p=SCV.win;return`<div id=ov><div><h2>🏁 ${esc(SCO.n[p])}</h2><p>${sx('winQ',SCO.tg)}</p><button class=big data-a=s_keep>${sx('keep')}</button><button class=big data-a=s_done style="background:var(--card);color:var(--txt)">${sx('done')}</button></div></div>`}
+if(SCV.sheet){const sh=SCV.sheet,p=sh.p,cur=scTot(p),v=parseInt(SCV.amt||'0'),ed=sh.i>=0,old=ed?SCO.e[p][sh.i]:0;const keys=[1,2,3,4,5,6,7,8,9,'c',0,'b'];
+const pre=ed?cur-old:cur;return`<div id=ov><div><h2 style="font-size:22px;color:${PC[p%6]}">${esc(SCO.n[p])}${ed?' · '+sx('editE'):''}</h2><p style="margin:0 0 6px">${sx('score')}: ${pre}${v?` → <b style="color:var(--txt)">${pre+v}</b> / <b style="color:var(--txt)">${pre-v}</b>`:''}</p><div style="font-size:54px;font-weight:800;height:64px">${v||'0'}</div><div class=nums style="grid-template-columns:repeat(3,1fr)">${keys.map(k=>`<button data-a=s_k data-v=${k} style="padding:15px 0;font-size:22px">${k=='b'?'⌫':k=='c'?'C':k}</button>`).join('')}</div><div style="display:flex"><button class=big data-a=s_ap data-v=-1 style="margin-right:4px;background:#ff6f6f" ${v?'':'disabled'}>− ${ed?sx('sv'):sx('ded')}</button><button class=big data-a=s_ap data-v=1 style="margin-left:4px" ${v?'':'disabled'}>+ ${ed?sx('sv'):sx('add')}</button></div>${ed?`<button class=big data-a=s_del style="background:var(--card);color:var(--txt)">${sx('del')}</button>`:''}<button class=big data-a=s_x style="background:var(--card);color:var(--txt)">×</button></div></div>`}
+if(SCV.ed){const ab=scAbbr();return`<div id=ov><div class=wd style="max-width:360px;text-align:left"><h2>${sx('editT')}</h2>${scTgRow()}<div class=row><span>${sx('tms')}</span><div class=stp><button data-a=s_tms data-d=-5>−</button><b>${SCO.tm}s</b><button data-a=s_tms data-d=5>+</button></div></div><div class=row><span>${sx('layout')}</span><div class=seg style="flex:none;width:210px"><button class="${SCO.dir=='c'?'sel':''}" data-a=s_dir data-v=c style="padding:10px 2px">${sx('cols')}</button><button class="${SCO.dir=='r'?'sel':''}" data-a=s_dir data-v=r style="padding:10px 2px">${sx('rows')}</button></div></div><div class=row><span>${sx('aab')}</span><button class=tg data-a=s_aab>${SCO.auto?t('on'):t('off')}</button></div>${SCO.n.map((s,i)=>`<div style="display:flex;margin-bottom:6px"><input data-sc=n${i} value="${esc(s)}" style="border-left:6px solid ${PC[i%6]};flex:1"><input data-sc=a${i} value="${esc(SCO.ab[i]||'')}" placeholder="${esc(ab[i])}" maxlength=4 style="width:76px;margin-left:6px;text-align:center"></div>`).join('')}<button class=big data-a=s_edx>OK</button></div></div>`}return''}
+function scRender(){view='setup';S=null;document.body.classList.remove('bfr');if(!SCO)SCO=scNew();const o=document.getElementById('scbd'),oy=o?o.scrollTop:0,ox=o?o.scrollLeft:0,keep=!SCV.toEnd&&o&&SCV.pg=='run';
+$('#app').innerHTML=`<div class=col>${SCV.pg=='run'?scRun():`<div class=setup>${scSetup()}</div>`}</div>`;
+const b=document.getElementById('scbd'),inn=document.getElementById('scin');if(b&&inn){if(SCO.dir=='c'){inn.style.minHeight=b.clientHeight+'px';b.scrollTop=keep?oy:b.scrollHeight}else{inn.style.minWidth=b.clientWidth+'px';b.scrollLeft=keep?ox:b.scrollWidth}}SCV.toEnd=0;fit()}
+function scOpen(){if(!SCO)SCO=scNew();SCV.pg='set';SCV.sheet=null;SCV.ed=0;SCV.win=null;scRender()}
+function scTick(){if(!SCV.tEnd){clearInterval(scIv);return}const rem=Math.max(0,SCV.len-(Date.now()-SCV.t0)/1000),sc=Math.ceil(rem-1e-6);
+if(rem<=0){SCV.tEnd=0;clearInterval(scIv);alarm();if(game=='rot'&&SCV.pg=='run')scRender();return}
+const bar=document.getElementById('sctb'),n=document.getElementById('sctn'),f=document.getElementById('sctf');if(n)n.textContent=sc>=60?mm(sc):sc;if(f)f.style.width=rem/SCV.len*100+'%';if(bar)bar.className='sctb run'+(sc<=5?' d':sc<=10?' w':'');
+scSched();if(sc!=SCV.ls){const first=SCV.ls<0;SCV.ls=sc;if(!first&&sc>0){if(sc<=5)beep(880,.12);else if(sc==10)beep(660,.12)}}}
+function scClick(e){const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(a.slice(0,2)!='s_')return;e.stopPropagation();try{if(ac&&ac.state!='running')ac.resume()}catch(x){}
+const d=+b.dataset.d,v=b.dataset.v,p=+b.dataset.p;let re=1;
+switch(a){
+case's_back':clearInterval(scIv);SCV.tEnd=0;home();return;
+case's_n':{const n=SCO.n.length+d;if(n>=2&&n<=8){if(d>0){SCO.n.push(dn(n-1));SCO.ab.push('');SCO.e.push([])}else{SCO.n.pop();SCO.ab.pop();SCO.e.pop()}}}break;
+case's_aab':SCO.auto=SCO.auto?0:1;break;
+case's_dir':SCO.dir=v;break;
+case's_tg':SCO.tg=Math.max(0,SCO.tg+d);break;
+case's_tms':SCO.tm=Math.max(5,Math.min(300,SCO.tm+d));break;
+case's_go':SCO.e=SCO.n.map(()=>[]);SCO.h=[];SCO.started=1;SCV.pg='run';SCV.toEnd=1;break;
+case's_res':SCV.pg='run';SCV.toEnd=1;break;
+case's_add':SCV.sheet={p,i:-1};SCV.amt='';break;
+case's_ent':SCV.sheet={p,i:+b.dataset.i};SCV.amt=String(Math.abs(SCO.e[p][+b.dataset.i]));break;
+case's_k':if(v=='b')SCV.amt=SCV.amt.slice(0,-1);else if(v=='c')SCV.amt='';else if(SCV.amt.length<5)SCV.amt=(SCV.amt+v).replace(/^0+/,'');break;
+case's_x':SCV.sheet=null;SCV.amt='';break;
+case's_ap':{const sh=SCV.sheet,amt=parseInt(SCV.amt||'0');if(!amt)break;scH();const dd=(+v)*amt;if(sh.i<0){const pre=scTot(sh.p);SCO.e[sh.p].push(dd);if(SCO.tg>0&&pre<SCO.tg&&pre+dd>=SCO.tg)SCV.win=sh.p}else SCO.e[sh.p][sh.i]=dd;SCV.sheet=null;SCV.amt='';SCV.toEnd=1}break;
+case's_del':{const sh=SCV.sheet;scH();SCO.e[sh.p].splice(sh.i,1);SCV.sheet=null;SCV.amt=''}break;
+case's_undo':if(SCO.h.length){SCO.e=JSON.parse(SCO.h.pop());SCV.toEnd=1}break;
+case's_edit':SCV.ed=1;break;
+case's_edx':SCV.ed=0;break;
+case's_keep':SCV.win=null;break;
+case's_done':SCV.win=null;SCV.pg='set';break;
+case's_new':if(Date.now()<sureT){SCV.pg='set'}else{sureT=Date.now()+3000;b.textContent=t('sure');re=0}break;
+case's_tm':if(SCV.tEnd){SCV.tEnd=0;clearInterval(scIv)}else{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}SCV.t0=Date.now();SCV.len=SCO.tm;SCV.tEnd=SCV.t0+SCO.tm*1000;SCV.nb=SCV.t0+250;SCV.bi=0;SCV.ls=-1;beep(523,.12);setTimeout(()=>beep(784,.22),150);clearInterval(scIv);scIv=setInterval(scTick,200)}break;
+}
+scSave();if(re)scRender()}
+function scIn(e){const i=e.target;if(!i.dataset||i.dataset.sc===undefined||!SCO)return;const k=i.dataset.sc,x=+k.slice(1);if(k[0]=='n')SCO.n[x]=i.value;else if(k[0]=='a')SCO.ab[x]=i.value.trim();scSave()}
+$('#app').addEventListener('click',scClick,true);$('#app').addEventListener('input',scIn);
 $('#app').addEventListener('click',e=>{try{if(ac&&ac.state!='running')ac.resume();if(kaA&&kaA.paused){const q=kaA.play();q&&q.catch&&q.catch(()=>{})}}catch(x){}const b=e.target.closest('[data-a]');if(!b)return;const v=+b.dataset.v;
 switch(b.dataset.a){
-case'tl':{const gv=b.dataset.v;game=/^(8|9|10)$/.test(gv)?+gv:gv;setup();break}case'tk':cfg.TK=!cfg.TK;setup();break;case'tmgo':case'tma':tmStart();break;case'tmx':setup();break;case'hm':readNames();home();break;case'st':readNames();prev=view;settings();break;case'bk':prev=='setup'?setup():home();break;case'up':cfg.UP=!cfg.UP;settings();break;
+case'tl':{const gv=b.dataset.v;if(gv=='rot'){game='rot';scOpen();break}if(gv=='tn'||gv=='cm'){game=gv;tnOpen();break}game=/^(8|9|10)$/.test(gv)?+gv:gv;setup();break}case'tk':cfg.TK=!cfg.TK;setup();break;case'tmgo':case'tma':tmStart();break;case'tmx':setup();break;case'hm':readNames();home();break;case'st':readNames();prev=view;settings();break;case'bk':prev=='setup'?setup():home();break;case'up':cfg.UP=!cfg.UP;settings();break;
 case'go':start();break;
 case't':if(S.ph=='ready'){S.c=v;S.pm=ball(v);S.ph='run';S.t0=Date.now();S.el=0;build()}break;
 case'n':shots(v);break;
