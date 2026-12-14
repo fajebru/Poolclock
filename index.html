@@ -267,9 +267,10 @@ body{-webkit-transition:background .3s;transition:background .3s}body.bfr{backgr
 .scg .scq{flex:1;min-width:0;margin:0 2px}.scq .sce{height:56px;border-top:0;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
 .scv{flex:none;width:68px;margin-left:4px}.scv .scq{margin-bottom:4px}.scv .sce{height:56px}
 .subt{font-size:13px;color:var(--mut);margin:-4px 0 4px;font-weight:400}
+.updb{display:block;width:100%;margin:0 0 8px;padding:12px;border-radius:12px;border:2px solid #ffd23f;background:rgba(255,210,63,.14);color:#ffd23f;font-size:14px;font-weight:700}
 </style></head><body><div id="app"></div>
 <script>
-const BUILD='0.0.32';
+const BUILD='0.0.33';
 const $=s=>document.querySelector(s);
 const IC={
 t:'<svg class=ic viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="7.5"/><path d="M12 14V10M9.5 2.5h5M12 2.5v4M18.5 7.5l1.5-1.5"/></svg>',
@@ -334,7 +335,7 @@ const gname=()=>MN[lang][String(game)]||'';
 let view='home',prev='home',use={};try{use=JSON.parse(localStorage.getItem('poolclock_use')||'{}')||{}}catch(e){}
 function home0(){view='home';S=null;hist=[];lastOn=null;ka('std');document.body.classList.remove('bfr');save();
 const tile=m=>`<div class="tile${m[1]?'':' soon'}" ${m[1]?`data-a=tl data-v=${m[0]}`:''} style="--tc:${m[2]};--tt:rgba(${m[3]},.18)"><span class=tic>${ICN[m[0]]}</span><span class=tn${MN[lang][m[0]].length>16?' style="font-size:10.5px"':''}>${MN[lang][m[0]]}</span>${m[1]?'':`<i class=sb>${t('soon')}</i>`}</div>`;const tl=SECS.map((ids,k)=>{const ms=ids.map(id=>MODES.find(m=>m[0]==id)).filter(m=>m&&(m[1]||cfg.UP));return ms.length?`<div class=sec>${SECN[lang][k]}</div><div class=grid>${ms.map(tile).join('')}</div>`:''}).join('');
-$('#app').innerHTML=`<div class=col><div class=setup><div class=hd><h1>${t('title')} <small class=bn>v${BUILD}</small></h1><button class=ib data-a=st>${GEAR}</button></div><div class=subt>${t('sub')}</div>${tl}</div></div>`;fit()}
+$('#app').innerHTML=`<div class=col><div class=setup>${UPD?`<button class=updb data-a=u_upd>${lang=='de'?'Neue Version v'+UPD+' verfügbar. Tippen zum Aktualisieren':'New version v'+UPD+' available. Tap to update'}</button>`:''}<div class=hd><h1>${t('title')} <small class=bn>v${BUILD}</small></h1><button class=ib data-a=st>${GEAR}</button></div><div class=subt>${t('sub')}</div>${tl}</div></div>`;fit()}
 function settings(){view='set';save();const sn=0;
 $('#app').innerHTML=`<div class=col><div class=setup><div class=hd><div class=bkr><button class=ib data-a=bk>${CHV}</button><h1>${t('set')}</h1></div></div>
 <div class=row><span>${t('lng')}</span><div class=lang><button data-a=lg data-v=0 class="${lang=='en'?'sel':''}">EN</button><button data-a=lg data-v=1 class="${lang=='de'?'sel':''}">DE</button></div></div>
@@ -1264,6 +1265,12 @@ case's_tm':if(SCV.tEnd){SCV.tEnd=0;clearInterval(scIv)}else{try{ac=ac||new(windo
 scSave();if(re)scRender()}
 function scIn(e){const i=e.target;if(!i.dataset||i.dataset.sc===undefined||!SCO)return;const k=i.dataset.sc,x=+k.slice(1);if(k[0]=='n')SCO.n[x]=i.value;else if(k[0]=='a')SCO.ab[x]=i.value.trim();scSave()}
 $('#app').addEventListener('click',scClick,true);$('#app').addEventListener('input',scIn);
+/* ===== v0.0.33: update check ===== */
+let UPD='',updT=0;
+const vnum=v=>v.split('.').reduce((a,b)=>a*1000+(+b||0),0);
+function updCheck(){if(Date.now()-updT<60000||location.protocol=='file:')return;updT=Date.now();try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(tx2=>{const m=/const BUILD='([\d.]+)'/.exec(tx2||'');if(m&&vnum(m[1])>vnum(BUILD)){UPD=m[1];if(view=='home'&&!tctx)home0()}}).catch(()=>{})}catch(e){}}
+setTimeout(updCheck,1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)updCheck()});
+$('#app').addEventListener('click',e=>{const b=e.target.closest('[data-a=u_upd]');if(!b)return;e.stopPropagation();location.replace(location.pathname+'?v='+UPD+'&t='+Date.now())},true);
 $('#app').addEventListener('click',e=>{try{if(ac&&ac.state!='running')ac.resume();if(kaA&&kaA.paused){const q=kaA.play();q&&q.catch&&q.catch(()=>{})}}catch(x){}const b=e.target.closest('[data-a]');if(!b)return;const v=+b.dataset.v;
 switch(b.dataset.a){
 case'tl':{const gv=b.dataset.v;if(gv=='rot'){game='rot';scOpen();break}if(gv=='tn'||gv=='cm'){game=gv;tnOpen();break}game=/^(8|9|10)$/.test(gv)?+gv:gv;setup();break}case'tk':cfg.TK=!cfg.TK;setup();break;case'tmgo':case'tma':tmStart();break;case'tmx':setup();break;case'hm':readNames();home();break;case'st':readNames();prev=view;settings();break;case'bk':prev=='setup'?setup():home();break;case'up':cfg.UP=!cfg.UP;settings();break;
